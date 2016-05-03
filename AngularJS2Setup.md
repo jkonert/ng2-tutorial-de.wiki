@@ -124,7 +124,7 @@ export class AppComponent {
 **Was steckt dahinter?** AngularJS liefert schon diverse Komponenten mit. So auch die Annotation (Decorator) `@Component`, welcher über import aus dem Angular-Core geladen wird. Angular-Komponenten sind nicht anderes als normale Klassen (hier class AppComponent). Den Namen können Sie frei wählen; bspw. auch class HelloWorldComponent. Die Besonderheiten von Angular kommen zum Tragen durch die Verwendung der Annotation. Bei @Component geben Sie ein Konfigurations-Objekt an, welches die Attribute selector und template enthält. Mit selector geben Sie an, welcher Tag (Direktive) im HTML-Dokument später durch diese Komponente ersetzt wird (hier im Beispiel `<helloworld-app></helloworld-app>`). Das *template* gibt an, was an diese Stelle rerendert werden soll (hier nur eine Überschrift). Später sehen Sie, dass Sie leicht Daten zwischen ihrer Klassen-Instanz (einer AppComponent) und dem Template hin/her geben können und so Ausgaben im HTML an Attribute Ihrer Komponenten-Instanzen gebunden werden.
 
 ### WebStorm erkennt TypeScript und schlägt Kompilieren vor
-![webstorm-ts-frage](/uploads/82f9b878d99dece153f5d35ce1e4a2d4/webstorm-ts-frage.png)
+![webstorm-ts-frage](/uploads/82f9b878d99dece153f5d35ce1e4a2d4/webstorm-ts-frage.png)  
 WebStorm möchte den eigenen TypeScript-Kompiler aktivieren und fragt danach. Das ist praktisch, da so alle .ts Änderungen auch gleich nach .js kompiliert werden. Sie könnten nun aus unserer package.json die TypeScript-Kompiler wieder herausnehmen, wenn Sie ausschließlich WebStorm verwenden würden, doch lassen Sie das zunächst unverändert, auch wenn WebStorm nun bereits direkt .ts Datein nach .js kompiliert. Ihre tsconfig.json wird von WebStorm berücksichtigt.
 
 
