@@ -9,7 +9,7 @@
 - Angular JS Komponenten
 - hilfreiche Links
 
-## Was ist Typescript?
+## Was ist TypeScript?
 TypeScript ist eine von Microsoft entwickelte Programmiersprache, die man als SuperSet von JavaScript bezeichnen kann. Da sie die Features von ECMA Script 5 und ECMA Script 6 vereint und diese erweitert. Dadraus folgt, dass jedes gültige JavaScript Programm auch ein syntaktisch gültiges TypeScript Programm ist. 
 TypeScript Dokumente werden um sie auszuführen in JavaScript kompiliert, so kann man TypeScript in jedem Browser und auch mit gängigen JavaScript Bibliotheken, wie node.js und jQuery, benutzen. 
 
@@ -65,3 +65,6 @@ notSure = true;
 let list : any[]  = [1, true, "hallo"];
 list[1] = "tschüss";
 ```
+## TypeScript Transpiler
+Um TypeScript überall nutzen zu können müssen die .ts Dateien in .js Dateien kompiliert werden. Die Kompilierung kann mit einem "Guide" für den Transpiler gesteuert werden, dazu wird eine tsconfig.json Datei im root-Verzeichnis des Projekts angelegt, diese enthält Optionen für den Compiler.
+
