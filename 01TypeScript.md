@@ -22,3 +22,34 @@ Variablen werden in TypeScript einem festem Typ zugewiesen, dadurch gibt es gena
 TypeScript lässt die Benutzung von Interfaces zu, dies ist besonders bei der Verwendung für AngularJS sehr hilfreich. Außerdem können dadurch Setting Objekte verwendet werden.
 
 ## Typings/Typsystem
+**Boolean**
+```javascript
+let isDone : boolean = true;
+```
+**Number**
+```javascript
+let decimal : number = 6;
+```
+**String**
+```javascript
+let name : string = "pauline";
+```
+**Array**
+```javascript
+let list : number[] = [1,2,3];
+```
+**Beispiel falsche Zuweisung**
+
+Beim Kompilieren wird ein Error geworfen, wenn einer Variable vom Typ 'String' eine Variabel vom Typ 'Number' zugewiesen wird.
+```javascript
+let x : number = 4;
+let y : string = number; //ERROR!
+```
+**Beispiel automatische Typumwandlung in JavaScript**
+
+Wenn in JavaScript ein String mit einer Number addiert wird entsteht ein neuer String ohne Fehlermeldung. Dadurch kann es zu schwerauffindbaren Bugs kommen. In TypeScript kann dies nicht passieren, da es sofort einen Fehler geben würde.
+```javascript
+let s  = "Hallo Welt";
+let n  = 1234; 
+let x = s + n //String plus Zahl geht nicht, deshalb wird die Zahl gemäß JS-Regeln umgewandelt, String "Hallo Welt1234" entsteht ohne Error zuschmeißen 
+```
