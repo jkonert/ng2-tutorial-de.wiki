@@ -86,3 +86,8 @@ Um TypeScript überall nutzen zu können müssen die .ts Dateien in .js Dateien 
   ]
 }
 ```
+**"target"**: Gibt an ob nach ECMA Script 5 oder ECMA Script 6 kompiliert werden soll. 
+
+**"noImplicitAny"**: Wenn false, werden alle nicht Typisierten Variablen auf den Typ "Any" gesetzt. Wenn true, wird bei jeder nicht Typisierten Variablen ein Error geworfen.
+
+**"exclude"**: Gibt an welche Dateien nicht kompiliert werden sollen. Alternativ können mit dem Stichwort "files" die Dateien angegeben werden, die kompiliert werden sollen.
