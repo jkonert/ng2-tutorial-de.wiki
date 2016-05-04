@@ -120,10 +120,19 @@ Anstatt ganze Listen von JavaScript Scripts einzubinden, muss durch TypeScript n
 import {Component} from 'angular2/core';
 import {bootstrap} from 'angular2/platform/browser';
 ```
-2. Komponente anlegen, damit kann einfach ein mehrzeiliges HTML-Template in JavaScript angelegt werden, der Selektor gibt an wo in der index.html die Komponente angewendet werden soll:
+3. Komponente anlegen, damit kann einfach ein mehrzeiliges HTML-Template in JavaScript angelegt werden, der Selektor gibt an wo in der index.html die Komponente angewendet werden soll:
 ```
 @Component({
     selector : 'my-app',
     template : '<h1> {{name}} First Angular 2 App</h1>
 })
+```
+4. Export der Komponente mit Konstruktor:
+```
+export class AppComponent{
+name : string;
+
+constructor(){
+this.name = "Paulis'";
+}
 ```
