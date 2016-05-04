@@ -53,3 +53,15 @@ let s  = "Hallo Welt";
 let n  = 1234; 
 let x = s + n //String plus Zahl geht nicht, deshalb wird die Zahl gemäß JS-Regeln umgewandelt, String "Hallo Welt1234" entsteht ohne Error zuschmeißen 
 ```
+## Typ "Any"
+Der Typ "Any" wird benutzt, wenn beim Schreiben des Programmes noch nicht klar ist von welchem Typ eine Variable ist. Der Unterschied zu Object ist, dass einem Object zwar auch jeder beliebige Typ zugewiesen werden kann, jedoch können auf Object Methoden keine Methoden aufgerufen werden. Praktisch ist der Typ "Any" auch bei Arrays die mit unterschiedlichen Typen gefüllt werden sollen.
+
+```javascript
+let notSure : any  = "Hallo Welt";
+notSure  = 1234; 
+notSure = true;
+```
+```javascript
+let list : any[]  = [1, true, "hallo"];
+list[1] = "tschüss";
+```
