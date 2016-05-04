@@ -101,7 +101,11 @@ interface ButtonSettings {
     color? : string; 
 }
 
-function createButton
+function createButton(settings : ButtonSetting){ ... }
+
+createButton({ text : "Submit" });
+createButton({ text : "Submit", size : {width : 2, height : 1} });
+createButton({ text : "Submit", size : {width : 2, height : 1}, color: "red" });
 ```
 
 ## AngularJS Komponenten
