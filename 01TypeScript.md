@@ -129,10 +129,17 @@ import {bootstrap} from 'angular2/platform/browser';
 ```
 4. Export der Komponente mit Konstruktor:
 ```
+```
+
+```
 export class AppComponent{
 name : string;
 
 constructor(){
 this.name = "Paulis'";
 }
+```
+5. Initialisierung der Komponente durch die Bootstrap-Methode:
+```
+bootstrap(AppComponent);
 ```
