@@ -67,4 +67,22 @@ list[1] = "tschüss";
 ```
 ## TypeScript Transpiler
 Um TypeScript überall nutzen zu können müssen die .ts Dateien in .js Dateien kompiliert werden. Die Kompilierung kann mit einem "Guide" für den Transpiler gesteuert werden, dazu wird eine tsconfig.json Datei im root-Verzeichnis des Projekts angelegt, diese enthält Optionen für den Compiler.
-
+```javascript
+{
+  "compilerOptions" : {
+    "target" : "es5",
+    "module" : "system",
+    "moduleResolution" : "node",
+    "sourceMap" : true,
+    "emitDecoratorMetaData" : true,
+    "experimentalDecorator" : true,
+    "removeComments" : false,
+    "noImplicitAny" : false
+  }, 
+  "exclude" :[
+    "node_modules",
+    "typings/main",
+    "typings/main.d.ts"
+  ]
+}
+```
