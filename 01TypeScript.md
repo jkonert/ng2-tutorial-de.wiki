@@ -157,4 +157,6 @@ https://angularjs.de/artikel/angular2-tutorial-deutsch
 https://angular.io/docs/ts/latest/guide/typescript-configuration.html
 
 
+
+
 ***Autor : Pauline Schmiechen***
