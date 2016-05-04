@@ -9,5 +9,5 @@
 
 
 1. [Einführung in TypeScript](01TypeScript)
-  - von (xy) (xy)
+  - von Pauline Schmiechen
  ..
