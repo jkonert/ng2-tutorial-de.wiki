@@ -5,8 +5,8 @@
 - Typings/Typsystem
 - Typ "Any"
 - TypeScript Transpiler
-- Vererbung
-- Angular JS Komponenten
+- Interfaces
+- AngularJS Komponenten
 - hilfreiche Links
 
 ## Was ist TypeScript?
@@ -91,3 +91,17 @@ Um TypeScript überall nutzen zu können müssen die .ts Dateien in .js Dateien 
 **"noImplicitAny"**: Wenn false, werden alle nicht Typisierten Variablen auf den Typ "Any" gesetzt. Wenn true, wird bei jeder nicht Typisierten Variablen ein Error geworfen.
 
 **"exclude"**: Gibt an welche Dateien nicht kompiliert werden sollen. Alternativ können mit dem Stichwort "files" die Dateien angegeben werden, die kompiliert werden sollen.
+
+## Interfaces
+Interfaces in TypeScript sind im groben und ganzen so wie wir sie auch von anderen Programmiersprachen kennen. Da es keine Interfaces in JavaScript gibt, sind die Interfaces nach der Kompilierung nicht mehr zu sehen. Neu sind die so genannten Setting Objekte, mit denen man definieren kann, wie Objekte aufgebaut sein müssen.
+```javascript
+interface ButtonSettings {
+    text : string;
+    size? : {width : number; height : number};
+    color? : string; 
+}
+
+function createButton
+```
+
+## AngularJS Komponenten
