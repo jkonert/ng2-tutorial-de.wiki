@@ -139,7 +139,19 @@ constructor(){
 this.name = "Paulis'";
 }
 ```
-5. Initialisierung der Komponente durch die Bootstrap-Methode:
+Dann Initialisierung der Komponente durch die Bootstrap-Methode:
 ```
 bootstrap(AppComponent);
 ```
+
+## hilfreiche Links
+
+https://www.youtube.com/watch?v=qRD7bkK7m10&nohtml5=False
+
+http://www.typescriptlang.org/docs/tutorial.html
+
+http://www.typescriptlang.org/docs/handbook/basic-types.html
+
+https://angularjs.de/artikel/angular2-tutorial-deutsch
+
+https://angular.io/docs/ts/latest/guide/typescript-configuration.html
