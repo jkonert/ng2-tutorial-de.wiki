@@ -9,7 +9,7 @@
 - Debugging
 
 ## AnguarJS 2 mit WebStorm: Installation
-Installieren Sie [NodeJS](https://nodejs.org/) und anschließend [WebStorm](https://www.jetbrains.com/webstorm/download/) (Version 2016). `node`und `npm`sind nun als neue Kommandos in Ihrem Terminal verfügbar. Wenn nicht, stellen Sie sicher, dass `node`in Ihrer $PATH Umgebungsvariable ist (Windows).
+Installieren Sie [NodeJS](https://nodejs.org/) und anschließend [WebStorm](https://www.jetbrains.com/webstorm/download/) (Version 2016). `node`und `npm`sind nun als neue Kommandos in Ihrem Terminal verfügbar. Wenn nicht, stellen Sie sicher, dass `node` in Ihrer $PATH Umgebungsvariable ist (Windows).
 
 ## Setup
 Legen Sie ein neues Projekt an vom Typ _empty project_ .  
@@ -18,7 +18,7 @@ Legen Sie ein neues Projekt an vom Typ _empty project_ .
 
 Legen Sie nun im Hauptverzeichnis Ihres neuen Projektes nacheinander drei neue Dateien an: package.json, tsconfig.json und typings.json. Diese sind für Folgendes:
 ### package.json
-Die Datei enthält die wesentlichen Projektinformationen für node.js. Der Paketmanager `npm`ließt daraus aus, welche Abhängigkeiten (dependencies) Ihr Projekt hat. Kopieren Sie den folgenden Dateiinhalt in die package.json.
+Die Datei enthält die wesentlichen Projektinformationen für node.js. Der Paketmanager `npm`ließt daraus aus, welche Abhängigkeiten (dependencies) Ihr Projekt hat. Kopieren Sie den folgenden Dateiinhalt in die package.json. (Commit 2374358c )
 ```javascript
 {
   "name": "angular2-quickstart",
@@ -57,7 +57,7 @@ Die *devDependencies* geben Module an, die nur während der Entwicklung nötig s
 
 ### tsconfig.json
 Mit dieser Datei steuern Sie das Verhalten Ihres TypeScript Kompilers. Liegt keine solche Datei vor, werden die Standardeinstellungen benutzt.
-Folgenden Inhalt geben Sie für unser AngularJS Tutorial an:
+Folgenden Inhalt geben Sie für unser AngularJS Tutorial an: (Commit 4f884113 )
 ```javascript
 {
   "compilerOptions": {
@@ -84,7 +84,7 @@ Vermutlich ist Ihnen in der *package.json* der script-Abschnitt "postinstall" au
 
 Typings ist ein Modul, welches für npm-JavaScript-Module die Information nachläd, welche Datentypen Parameter und Rückgaben von JavaScript-Modulen haben. Das ist eine wichtige Information für Ihre Entwicklungsumgebung WebStorm, um in TypeScript Warnungen anzuzeigen, wenn Sie bspw. ausversehen einen String statt einer Number übergeben. Für sehr viele .js-Frameworks gibt es fertige Typings zum Download, die das Modul typings automatisch herunterladen kann (und im Verzeichnis typings ablegt).
 
-Die Datei *typings.json* konfiguriert typings Verhalten und gibt an, welche Typings alle geladen werden sollen. Schreiben Sie folgendes da rein:
+Die Datei *typings.json* konfiguriert typings Verhalten und gibt an, welche Typings alle geladen werden sollen. Schreiben Sie folgendes da rein: (Commit 2ff4e772 )
 ```javascript
 {
   "ambientDependencies": {
@@ -106,7 +106,7 @@ Das Setup ist nun fertig. Legen Sie jetzt einen Ordner `app`an und darin eine Da
 >  **Namenskonventionen**
 > Um Probleme mit Groß/Kleinschreibung in GIT zu vermeiden, schreiben Sie alle Dateinamen klein. Nutzen Sie eine datei pro Komponente (od. Klasse). Die Klassennamen sind CamelCase. Benennen Sie die passende Datei dazu in lower-dash-case. Beispiele: AppComponent, HeroDetailComponent, HeroInterface werden zu app.component.ts, hero-detail.component.ts, hero-interface.ts. Ein ".component" schreiben Sie im Namen dazu, um zu signalisieren, dass es eine ng2-Komponente ist.
 
-Kopieren sie folgenden Code für Ihre erste Hello World Komponente in die app.component.ts:
+Kopieren sie folgenden Code für Ihre erste Hello World Komponente in die app.component.ts: (Commit 142238b0 )
 ```typescript
 import {Component} from 'angular2/core';
 
@@ -128,7 +128,10 @@ export class AppComponent {
 WebStorm möchte den eigenen TypeScript-Kompiler aktivieren und fragt danach. Das ist praktisch, da so alle .ts Änderungen auch gleich nach .js kompiliert werden. Sie könnten nun aus unserer package.json die TypeScript-Kompiler wieder herausnehmen, wenn Sie ausschließlich WebStorm verwenden würden, doch lassen Sie das zunächst unverändert, auch wenn WebStorm nun bereits direkt .ts Datein nach .js kompiliert. Ihre tsconfig.json wird von WebStorm berücksichtigt.
 
 
-tbc
+...to be continued...
 ## Starten
 
 ## Debuggen
+
+## Hilfreiche Links
+Diese ersten Schritte mit AngularJS2 basieren auf dem [Quickstart Tutorial](https://angular.io/docs/ts/latest/quickstart.html) und gehen darüber hinaus.
