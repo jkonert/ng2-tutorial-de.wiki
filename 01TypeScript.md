@@ -66,7 +66,7 @@ let list : any[]  = [1, true, "hallo"];
 list[1] = "tschüss";
 ```
 ## TypeScript Transpiler
-Um TypeScript überall nutzen zu können müssen die .ts Dateien in .js Dateien kompiliert werden. Die Kompilierung kann mit einem "Guide" für den Transpiler gesteuert werden, dazu wird eine tsconfig.json Datei im root-Verzeichnis des Projekts angelegt, diese enthält Optionen für den Compiler.
+Um TypeScript überall nutzen zu können müssen die .ts Dateien in .js Dateien kompiliert werden. Die Kompilierung kann mit einem "Guide" für den Transpiler gesteuert werden, dazu wird eine tsconfig.json Datei im root-Verzeichnis des Projekts angelegt, diese enthält Optionen für den Compiler. (Commit 4f884113 )
 ```javascript
 {
   "compilerOptions" : {
@@ -109,7 +109,7 @@ createButton({ text : "Submit", size : {width : 2, height : 1}, color: "red" });
 ```
 
 ## AngularJS Komponenten
-Anstatt ganze Listen von JavaScript Scripts einzubinden, muss durch TypeScript nur noch eine Datei importiert werden und ein Build-Prozess stattfinden.
+Anstatt ganze Listen von JavaScript Scripts einzubinden, muss durch TypeScript nur noch eine Datei importiert werden und ein Build-Prozess stattfinden. (Commit 142238b0 )
 
 1. In der index.html wird ein HTML-Element eingefügt, an dieser Stelle wird die Anwendung generiert:
 ```
