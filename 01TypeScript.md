@@ -21,6 +21,8 @@ Variablen werden in TypeScript einem festem Typ zugewiesen, dadurch gibt es gena
 **Interfaces**:
 TypeScript lässt die Benutzung von Interfaces zu, dies ist besonders bei der Verwendung für AngularJS sehr hilfreich. Außerdem können dadurch Setting Objekte verwendet werden.
 
+siehe auch: https://www.typescriptlang.org
+
 ## Typings/Typsystem
 **Boolean**
 ```javascript
@@ -65,6 +67,9 @@ notSure = true;
 let list : any[]  = [1, true, "hallo"];
 list[1] = "tschüss";
 ```
+
+siehe auch: http://stackoverflow.com/questions/18961203/typescript-any-vs-object
+
 ## TypeScript Transpiler
 Um TypeScript überall nutzen zu können müssen die .ts Dateien in .js Dateien kompiliert werden. Die Kompilierung kann mit einem "Guide" für den Transpiler gesteuert werden, dazu wird eine tsconfig.json Datei im root-Verzeichnis des Projekts angelegt, diese enthält Optionen für den Compiler. (Commit 4f884113 )
 ```javascript
@@ -92,6 +97,8 @@ Um TypeScript überall nutzen zu können müssen die .ts Dateien in .js Dateien 
 
 **"exclude"**: Gibt an welche Dateien nicht kompiliert werden sollen. Alternativ können mit dem Stichwort "files" die Dateien angegeben werden, die kompiliert werden sollen.
 
+siehe auch: https://basarat.gitbooks.io/typescript/content/docs/project/tsconfig.html
+
 ## Interfaces
 Interfaces in TypeScript sind im groben und ganzen so wie wir sie auch von anderen Programmiersprachen kennen. Da es keine Interfaces in JavaScript gibt, sind die Interfaces nach der Kompilierung nicht mehr zu sehen. Neu sind die so genannten Setting Objekte, mit denen man definieren kann, wie Objekte aufgebaut sein müssen.
 ```javascript
@@ -107,6 +114,8 @@ createButton({ text : "Submit" });
 createButton({ text : "Submit", size : {width : 2, height : 1} });
 createButton({ text : "Submit", size : {width : 2, height : 1}, color: "red" });
 ```
+
+siehe auch: https://www.typescriptlang.org/docs/handbook/interfaces.html
 
 ## AngularJS Komponenten
 Anstatt ganze Listen von JavaScript Scripts einzubinden, muss durch TypeScript nur noch eine Datei importiert werden und ein Build-Prozess stattfinden. (Commit 142238b0 )
