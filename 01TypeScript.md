@@ -1,7 +1,7 @@
 # 01 Typescript
 
 ## Inhalt:
-- [Was ist TypeScript?](#Was-ist-TypeScript?)
+- [Was ist TypeScript?](#was-ist-typescript?)
 - [Typings/Typsystem](#Typings/Typsystem)
 - [Typ "Any"](#Typ "Any")
 - [TypeScript Transpiler](#TypeScript-Transpiler)
