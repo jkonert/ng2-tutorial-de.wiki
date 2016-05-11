@@ -2,9 +2,9 @@
 
 ## Inhalt:
 - [Was ist TypeScript?](#was-ist-typescript)
-- [Typings/Typsystem](#Typings/Typsystem)
-- [Typ "Any"](#Typ "Any")
-- [TypeScript Transpiler](#TypeScript-Transpiler)
+- [Typings/Typsystem](#typings-typsystem)
+- [Typ "Any"](#typ-any)
+- [TypeScript Transpiler](#typescript-transpiler)
 - [Interfaces](#Interfaces)
 - [AngularJS Komponenten](#AngularJS-Komponenten)
 - [hilfreiche Links](#hilfreiche-Links)
