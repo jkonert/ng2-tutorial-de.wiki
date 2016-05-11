@@ -2,7 +2,7 @@
 
 ## Inhalt:
 - [Was ist TypeScript?](#was-ist-typescript)
-- [Typings/Typsystem](#typings-typsystem)
+- [Typings/Typsystem](#typingstypsystem)
 - [Typ "Any"](#typ-any)
 - [TypeScript Transpiler](#typescript-transpiler)
 - [Interfaces](#Interfaces)
