@@ -5,9 +5,9 @@
 - [Typings/Typsystem](#typingstypsystem)
 - [Typ "Any"](#typ-any)
 - [TypeScript Transpiler](#typescript-transpiler)
-- [Interfaces](#Interfaces)
-- [AngularJS Komponenten](#AngularJS-Komponenten)
-- [hilfreiche Links](#hilfreiche-Links)
+- [Interfaces](#interfaces)
+- [AngularJS Komponenten](#angularjs-komponenten)
+- [hilfreiche Links](#hilfreiche-links)
 
 ## Was ist TypeScript?
 TypeScript ist eine von Microsoft entwickelte Programmiersprache, die man als SuperSet von JavaScript bezeichnen kann. Da sie die Features von ECMA Script 5 und ECMA Script 6 vereint und diese erweitert. Dadraus folgt, dass jedes gültige JavaScript Programm auch ein syntaktisch gültiges TypeScript Programm ist. 
