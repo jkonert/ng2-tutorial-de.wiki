@@ -183,6 +183,7 @@ Die Tour-of-Heroes kommt mit ein wenig Standard-CSS daher, damit die Seite hübs
 2. aus WebStorm heraus: Die index.html Datei öffnen und aus dem Overlay-Menü einen der Browser auswählen.
 ![webstorm-start-html](/uploads/18fb890003cc2f0ed67f20631dd73e47/webstorm-start-html.png)
 
+
 > **Fehlermeldungen?**
 > Dann fügen Sie einen `<base href="/">`Tag in den Kopfteil Ihrer index.html ein, ggf. muss der Pfad auch */<projektverzeichnis>* lauten (Ersetzen Sie *<projektverzeichnis>* durch Ihren Projektnamen in Webstorm)
   
@@ -266,12 +267,12 @@ Anschließend sehen Sie durch WebStorm Hinweise des TSLinters in Ihrem Editor, w
 WebStorm bietet integriert einen [Debugger für TypeScript an](https://www.jetbrains.com/help/webstorm/11.0/debugging-typescript.html
 ). Die Herausforderung ist dabei, dass Sie Haltepunkte (Breakpoints) in Ihrem TypeScript-Code setzen, jedoch im Browser JavaScrript ausgeführt wird. Damit das funktioniert, unterstützt WebStorm die nutzung sog. .map Dateien, die beim ts-js-Kompilieren mit erstellt werden.
 
-1. Legen Sie eine Neue Run-Konfiguration an (siehe Bild)
-![webstorm-debugging](/uploads/91fa78e1df7b31028d1bc04e6963e14e/webstorm-debugging.png)
+1. Legen Sie eine Neue Run-Konfiguration an (siehe Bild)  
+![webstorm-debugging](/uploads/495beb9e23f0c6fd880e7fb3e28ba58e/webstorm-debugging.png)
 2. Starten Sie dann die Ansicht im Browser über Run-Debug. **Achtung**: In Chrome muss noch die IntelliJ-Erweiterung für Debugging installiert werden.
-![webstorm-debugging-start](/uploads/ee4c87755bfc418abb821526b2ac0d6d/webstorm-debugging-start.png)
+![webstorm-debugging-start](/uploads/18edc190c797571cdab671831db09208/webstorm-debugging-start.png)
 3. Chrome wartet dann darauf, dass Sie anhand Ihrer Haltepunkte in WebStorm debuggen bzw. den Code weiterlaufen lassen.
-![webstorm-debugging-chrome-wait](/uploads/254e4100cda71dfc8d0d7a1dbf133b84/webstorm-debugging-chrome-wait.png)
+![webstorm-debugging-chrome-wait](/uploads/91f93a28e4f449f8f1a01cf10fe34c31/webstorm-debugging-chrome-wait.png)
 
 ## Hilfreiche Links
 Diese ersten Schritte mit AngularJS2 basieren auf dem [Quickstart Tutorial](https://angular.io/docs/ts/latest/quickstart.html) und gehen darüber hinaus.
