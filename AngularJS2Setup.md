@@ -106,7 +106,7 @@ Das Setup ist nun fertig. Legen Sie jetzt einen Ordner `app`an und darin eine Da
 >  **Namenskonventionen**
 > Um Probleme mit Groß/Kleinschreibung in GIT zu vermeiden, schreiben Sie alle Dateinamen klein. Nutzen Sie eine datei pro Komponente (od. Klasse). Die Klassennamen sind CamelCase. Benennen Sie die passende Datei dazu in lower-dash-case. Beispiele: AppComponent, HeroDetailComponent, HeroInterface werden zu app.component.ts, hero-detail.component.ts, hero-interface.ts. Ein ".component" schreiben Sie im Namen dazu, um zu signalisieren, dass es eine ng2-Komponente ist.
 
-Kopieren sie folgenden Code für Ihre erste Hello World Komponente in die app.component.ts: (Commit 142238b0 )
+Kopieren sie folgenden Code für Ihre erste Hello World Komponente in die **app.component.ts**: (Commit 142238b0 )
 ```typescript
 import {Component} from 'angular2/core';
 
@@ -127,9 +127,69 @@ export class AppComponent {
 ![webstorm-ts-frage](/uploads/82f9b878d99dece153f5d35ce1e4a2d4/webstorm-ts-frage.png)  
 WebStorm möchte den eigenen TypeScript-Kompiler aktivieren und fragt danach. Das ist praktisch, da so alle .ts Änderungen auch gleich nach .js kompiliert werden. Sie könnten nun aus unserer package.json die TypeScript-Kompiler wieder herausnehmen, wenn Sie ausschließlich WebStorm verwenden würden, doch lassen Sie das zunächst unverändert, auch wenn WebStorm nun bereits direkt .ts Datein nach .js kompiliert. Ihre tsconfig.json wird von WebStorm berücksichtigt.
 
+## Bootstrapping und Starten
+Bootsrapping ist das Einbetten und Starten einer Anwendung in eine bestimmten Ausführungskontext. In unserem Falle ist es ein *Web-Kontext für den Browser* (ein anderes Beispiel wäre bspw. eine Laufzeitumgebung auf dem Smartphone, bspw. mittels [Cordova](http://ngcordova.com/)). Um eine saubere Trennung zu haben, schreiben wir die wenigen Zeilen des Bootstrapping in eine neue Datei **main.ts** (Commit  00e0b620):
+```typescript
+import {bootstrap}    from 'angular2/platform/browser';
+import {AppComponent} from './app.component'; 
 
-...to be continued...
-## Starten
+bootstrap(AppComponent);
+```
+Der Botstrapper für den Browser ist im AngularJS2-Core dabei und braucht als Parameter nur unser Haupt-Komponente.
+
+Damit die Angular-Anwendung nun auch im Browser startet, wird der Aufruf der `main.ts` in eine **index.html** eingebettet (komplette Datei im Commit 4c300294):
+```html
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    …
+    <!-- 1. Load libraries -->
+    …
+    <script src="node_modules/systemjs/dist/system.src.js"></script>
+    …
+    <script src="node_modules/angular2/bundles/angular2.dev.js"></script>
+
+    <!-- 2. Configure SystemJS --> 
+    <script>
+        …
+        System.import('app/main')
+                .then(null, console.error.bind(console));
+    </script>
+</head>
+
+<!-- 3. Display the application -->
+<body>
+<helloworld-app>Loading...</helloworld-app>
+</body>
+</html>
+```
+Bei den Bibliotheken (Libraries) werden im wesentlichen AngularJS2 und SystemJS geladen. Wie wir in der `tsconfig.json`weiter oben gesehen haben, werden alle TypeScript (.ts)-Dateien in SystemJS-kompatible Module in JavaScript kompiliert (.js). SystemJS kann diese dann Laden. Im Konfigurationsteil (2. Configure) der index.html wird SystemJS angewiesen die Datei `app/main.js`zu laden.  Endung .js wird weggelassen, da die automatisch ergänzt wird.
+Schritt 3. (3.Display) hat im Body den Tag unserer neuen Direktive `<helloworld-app>`angegeben, welchen wir uns in unserer **app.component.ts** im Decorator `@Component`als **selector** ausgesucht haben. Die komplette index.html läd noch einige weitere JavaScript-Dateien für Rückwärtskompatibilität älterer Browser und kann im Commit 4c300294 heruntergeladen werden.
+> **Zusammenfassung**
+> 1. index.html läd die Bibliotheken SytemJS und AngularJS
+> 2. SystemJs läd dann die main.js
+> 3. main.js läd via Bootstrapping die app.component.js
+> 4. AngularJS setzt die app.component mittels Ihres Templates an der Stelle der index.html ein, wo der selektor (<helloworld-app>) bisher steht.
+> ![webstorm-files](/uploads/b4a264ed1af070b03270d1ccb51fd424/webstorm-files.png)
+
+### Etwas CSS für Styling
+Die Tour-of-Heroes kommt mit ein wenig Standard-CSS daher, damit die Seite hübscher aussieht (Commit 6f930b3e). Legen Sie die styles.css ins Hauptverzeichnis des Projektes neben die index.html und binden Sie diese dort ein (bereits geschehen, wenn Sie den Repository-Code verwenden).
+
+### eigentliches Starten
+1. Entweder auf der Konsole via `npm start`im Projektordner. Dies führt die in der package.json angegebenen Kommandos aus (tsc kompilierung, starten des Webservers und öffnen eines Browserfensters), oder
+2. aus WebStorm heraus: Die index.html Datei öffnen und aus dem Overlay-Menü einen der Browser auswählen.
+![webstorm-start-html](/uploads/18fb890003cc2f0ed67f20631dd73e47/webstorm-start-html.png)
+> **Fehlermeldungen?**
+> Dann fügen Sie einen `<base href="/">`Tag in den Kopfteil Ihrer index.html ein, ggf. muss der Pfad auch */<projektverzeichnis>* lauten (Ersetzen Sie *<projektverzeichnis>* durch Ihren Projektnamen in Webstorm)
+
+![chrome-jb-startup](/uploads/0e741d3f41b01e0e9614c6bb84922ec9/chrome-jb-startup.png)
+
+:monkey: **Ihre erste Anwendung läuft!**
+
+# Ergänzungen
+
+## TSLint
 
 ## Debuggen
 
