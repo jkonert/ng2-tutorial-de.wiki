@@ -182,17 +182,21 @@ Die Tour-of-Heroes kommt mit ein wenig Standard-CSS daher, damit die Seite hübs
 1. Entweder auf der Konsole via `npm start`im Projektordner. Dies führt die in der package.json angegebenen Kommandos aus (tsc kompilierung, starten des Webservers und öffnen eines Browserfensters), oder
 2. aus WebStorm heraus: Die index.html Datei öffnen und aus dem Overlay-Menü einen der Browser auswählen.
 ![webstorm-start-html](/uploads/18fb890003cc2f0ed67f20631dd73e47/webstorm-start-html.png)
+
 > **Fehlermeldungen?**
 > Dann fügen Sie einen `<base href="/">`Tag in den Kopfteil Ihrer index.html ein, ggf. muss der Pfad auch */<projektverzeichnis>* lauten (Ersetzen Sie *<projektverzeichnis>* durch Ihren Projektnamen in Webstorm)
+  
 
 ![chrome-jb-startup](/uploads/0e741d3f41b01e0e9614c6bb84922ec9/chrome-jb-startup.png)
+  
 
 :monkey: **Ihre erste Anwendung läuft!**
+
 
 # Ergänzungen
 
 ## TSLint
-Ein Linter gibt Hinweise zur Code-Qualität und markiert Inhalte für Sie, bei denen Ihr Code von der Konvention (Vorgabe) abweicht. Welche Vorgaben Sie einhalten wollen, können Sie konfigurieren. Für das AngularJS2-Projekt bietet sich folgende Konfigurationsdatei tslint.json im Ihrem Projektordner an (Commit ):
+Ein Linter gibt Hinweise zur Code-Qualität und markiert Inhalte für Sie, bei denen Ihr Code von der Konvention (Vorgabe) abweicht. Welche Vorgaben Sie einhalten wollen, können Sie konfigurieren. Für das AngularJS2-Projekt bietet sich folgende Konfigurationsdatei tslint.json im Ihrem Projektordner an (Commit 2f399ece):
 ```javascript
 {
     "rules": {
@@ -252,14 +256,16 @@ Ein Linter gibt Hinweise zur Code-Qualität und markiert Inhalte für Sie, bei d
     }
 }
 ```
-Genaue Hinweise zu den möglichen Optionen und EInstellungen des TSLinters finden Sie unter https://github.com/palantir/tslint .
-**In WebStorm** muss die Verwendung des TSLint noch aktiviert werden. **File-Settings->TypeScript->TSLint->Search for tslint.json**
+Genaue Hinweise zu den möglichen Optionen und EInstellungen des TSLinters finden Sie unter https://github.com/palantir/tslint .  
+
+**In WebStorm** muss die Verwendung des TSLint noch aktiviert werden. **File-Settings->TypeScript->TSLint->Search for tslint.json**  
 Anschließend sehen Sie durch WebStorm Hinweise des TSLinters in Ihrem Editor, wie im folgenden Beispiel:
 ![webstorm-tslint](/uploads/9e535209a8552d63c35e7c2f6e7c5617/webstorm-tslint.png)
 
 ## Debuggen
 WebStorm bietet integriert einen [Debugger für TypeScript an](https://www.jetbrains.com/help/webstorm/11.0/debugging-typescript.html
 ). Die Herausforderung ist dabei, dass Sie Haltepunkte (Breakpoints) in Ihrem TypeScript-Code setzen, jedoch im Browser JavaScrript ausgeführt wird. Damit das funktioniert, unterstützt WebStorm die nutzung sog. .map Dateien, die beim ts-js-Kompilieren mit erstellt werden.
+
 1. Legen Sie eine Neue Run-Konfiguration an (siehe Bild)
 ![webstorm-debugging](/uploads/91fa78e1df7b31028d1bc04e6963e14e/webstorm-debugging.png)
 2. Starten Sie dann die Ansicht im Browser über Run-Debug. **Achtung**: In Chrome muss noch die IntelliJ-Erweiterung für Debugging installiert werden.
