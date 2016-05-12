@@ -4,7 +4,9 @@
 - [AngularJS 2 mit WebStorm](#anguarjs-2-mit-webstorm-installation)
 - [Setup](#setup)
 - [Hello world und Namenskonventionen](#hello-world-als-erste-angularjs2-komponente)
-- [Starten](#starten)
+- [Bootstrapping und Starten](#bootstrapping-und-starten)
+
+- [TSLint](#tslint)
 - [Debugging](#debuggen)
 - [Hilfreiche Links](#hilfreiche-links)
 
@@ -176,7 +178,7 @@ Schritt 3. (3.Display) hat im Body den Tag unserer neuen Direktive `<helloworld-
 ### Etwas CSS für Styling
 Die Tour-of-Heroes kommt mit ein wenig Standard-CSS daher, damit die Seite hübscher aussieht (Commit 6f930b3e). Legen Sie die styles.css ins Hauptverzeichnis des Projektes neben die index.html und binden Sie diese dort ein (bereits geschehen, wenn Sie den Repository-Code verwenden).
 
-### eigentliches Starten
+### Eigentliches Starten
 1. Entweder auf der Konsole via `npm start`im Projektordner. Dies führt die in der package.json angegebenen Kommandos aus (tsc kompilierung, starten des Webservers und öffnen eines Browserfensters), oder
 2. aus WebStorm heraus: Die index.html Datei öffnen und aus dem Overlay-Menü einen der Browser auswählen.
 ![webstorm-start-html](/uploads/18fb890003cc2f0ed67f20631dd73e47/webstorm-start-html.png)
@@ -190,8 +192,80 @@ Die Tour-of-Heroes kommt mit ein wenig Standard-CSS daher, damit die Seite hübs
 # Ergänzungen
 
 ## TSLint
+Ein Linter gibt Hinweise zur Code-Qualität und markiert Inhalte für Sie, bei denen Ihr Code von der Konvention (Vorgabe) abweicht. Welche Vorgaben Sie einhalten wollen, können Sie konfigurieren. Für das AngularJS2-Projekt bietet sich folgende Konfigurationsdatei tslint.json im Ihrem Projektordner an (Commit ):
+```javascript
+{
+    "rules": {
+        "class-name": true,
+        "comment-format": [
+            true,
+            "check-space"
+        ],
+        "indent": [
+            true,
+            "spaces"
+        ],
+        "no-duplicate-variable": true,
+        "no-eval": true,
+        "no-internal-module": true,
+        "no-trailing-whitespace": false,
+        "no-var-keyword": true,
+        "one-line": [
+            true,
+            "check-open-brace",
+            "check-whitespace"
+        ],
+        "quotemark": [
+            false,
+            "double"
+        ],
+        "semicolon": [
+            true,
+            "always"
+        ],
+        "triple-equals": [
+            true,
+            "allow-null-check"
+        ],
+        "typedef-whitespace": [
+            true,
+            {
+                "call-signature": "nospace",
+                "index-signature": "nospace",
+                "parameter": "nospace",
+                "property-declaration": "nospace",
+                "variable-declaration": "nospace"
+            }
+        ],
+        "variable-name": [
+            true,
+            "ban-keywords"
+        ],
+        "whitespace": [
+            true,
+            "check-branch",
+            "check-decl",
+            "check-operator",
+            "check-separator",
+            "check-type"
+        ]
+    }
+}
+```
+Genaue Hinweise zu den möglichen Optionen und EInstellungen des TSLinters finden Sie unter https://github.com/palantir/tslint .
+**In WebStorm** muss die Verwendung des TSLint noch aktiviert werden. **File-Settings->TypeScript->TSLint->Search for tslint.json**
+Anschließend sehen Sie durch WebStorm Hinweise des TSLinters in Ihrem Editor, wie im folgenden Beispiel:
+![webstorm-tslint](/uploads/9e535209a8552d63c35e7c2f6e7c5617/webstorm-tslint.png)
 
 ## Debuggen
+WebStorm bietet integriert einen [Debugger für TypeScript an](https://www.jetbrains.com/help/webstorm/11.0/debugging-typescript.html
+). Die Herausforderung ist dabei, dass Sie Haltepunkte (Breakpoints) in Ihrem TypeScript-Code setzen, jedoch im Browser JavaScrript ausgeführt wird. Damit das funktioniert, unterstützt WebStorm die nutzung sog. .map Dateien, die beim ts-js-Kompilieren mit erstellt werden.
+1. Legen Sie eine Neue Run-Konfiguration an (siehe Bild)
+![webstorm-debugging](/uploads/91fa78e1df7b31028d1bc04e6963e14e/webstorm-debugging.png)
+2. Starten Sie dann die Ansicht im Browser über Run-Debug. **Achtung**: In Chrome muss noch die IntelliJ-Erweiterung für Debugging installiert werden.
+![webstorm-debugging-start](/uploads/ee4c87755bfc418abb821526b2ac0d6d/webstorm-debugging-start.png)
+3. Chrome wartet dann darauf, dass Sie anhand Ihrer Haltepunkte in WebStorm debuggen bzw. den Code weiterlaufen lassen.
+![webstorm-debugging-chrome-wait](/uploads/254e4100cda71dfc8d0d7a1dbf133b84/webstorm-debugging-chrome-wait.png)
 
 ## Hilfreiche Links
 Diese ersten Schritte mit AngularJS2 basieren auf dem [Quickstart Tutorial](https://angular.io/docs/ts/latest/quickstart.html) und gehen darüber hinaus.
