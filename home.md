@@ -10,6 +10,7 @@
 
 1. [Einführung in TypeScript](01TypeScript)
   - von Pauline Schmiechen
-2. Struktur- und Attributdirektiven
+3. [Struktur- und Attributdirektiven](03Strukturdirektiven)
  - von Jonathan Stoye
- ..
+
+...
