@@ -2,11 +2,15 @@
 
 *Das Wiki dient dem Ziel eine ~knappe~ Deutsche EInführung in AngularJS2 zu geben. Verweisen Sie daher durchaus für Details auf das [existierende Tour of Heroes Tutorial in English](https://angular.io/docs/ts/latest/tutorial/). Die hier entstehenden Tutorials sollen jedoch eigenständig nachvollziehbar sein. Kopieren Sie daher auch Screenshots und Codebeispiel entsprechend (Angabe der Quelle als Referenz nicht vergessen).*
 
+## Einführung und Setup
+
 0.1. [Einführung in ECMAScript6](ECMAScript6)  (Vorbereitung für TypeScript)
   - von  J. Konzert
 
 0.2. [Setup für AngularJS2](AngularJS2Setup) mit WebStorm
   - von  J. Konert
+
+---
 
 1. [Einführung in TypeScript](01TypeScript)
   - von Pauline Schmiechen
