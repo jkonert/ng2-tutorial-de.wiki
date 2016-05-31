@@ -19,8 +19,8 @@
 1. [Einführung in TypeScript](01TypeScript)
   - von Pauline Schmiechen
 
-2. leer
- - leer
+2. [Binding und Direktiven](02Binding)
+ - von András Bucsi, Jules Döring
 
 3. [Struktur- und Attributdirektiven](03Strukturdirektiven)
  - von Jonathan Stoye
