@@ -2,7 +2,7 @@
 
 ## Inhalt:
 - [Modularisierung](#modularisierung)
-- [Import/Export Komponenten](#Import/Export Komponenten)
+- [Import/Export Komponenten](#import/export komponenten)
 - [@Input](#@input)
 - [Kommunikation zwischen Komponenten](#Kommunikation zwischen Komponenten)
 -- [Input Setter](#input setter)
