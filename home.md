@@ -25,4 +25,7 @@
 3. [Struktur- und Attributdirektiven](03Strukturdirektiven)
  - von Jonathan Stoye
 
+4.[Modularisierung und Komponentensignatur](04Modularisierung)
+- von Andreas Burger
+
 ...
