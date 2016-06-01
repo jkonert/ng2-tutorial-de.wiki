@@ -85,7 +85,7 @@ import { Component, Input } from 'angular2/core';
      
  }
 ```
-
+[name.component.ts](https://cgmgit.beuth-hochschule.de/ng2-wf/tour-of-heroes/blob/7f65cc30156aa3f26151f737df76b96234d2afd7/app/name.component.ts)
 
 Folgende Links führen direkt zur Angular 2 Dokumentation
 - [ngOnChanges](https://angular.io/docs/ts/latest/cookbook/component-communication.html#!#parent-to-child-on-changes)
