@@ -2,10 +2,10 @@
 
 ## Inhalt:
 - [Modularisierung](#modularisierung)
-- [Import/Export Komponenten](#import-export komponenten)
+- [Import/Export Komponenten](#importexport-komponenten)
 - [@Input](#input)
-- [Kommunikation zwischen Komponenten](#kommunikation zwischen komponenten)
--- [Input Setter](#input setter)
+- [Kommunikation zwischen Komponenten](#kommunikation-zwischen-komponenten)
+-- [Input Setter](#input-setter-4adf5b4f2eb5556e08980cb2cfc4024b9c859408)
 
 
 ## Modularisierung: 
@@ -57,7 +57,7 @@ Angular unterscheidet zwischen Sourcen und Targets:
 
 es gibt verschiedene Wege der Kommunikation zwischen Komponenten in Angular 2:
 - [Input binding (siehe HeroDetailKomponent)](#Import/Export Komponenten)
-- [Input Setter](#input setter)
+- [Input Setter](#input-setter-4adf5b4f2eb5556e08980cb2cfc4024b9c859408)
 
 ## Input Setter (4adf5b4f2eb5556e08980cb2cfc4024b9c859408)
 
