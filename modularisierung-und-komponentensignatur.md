@@ -7,7 +7,6 @@
 - [Kommunikation zwischen Komponenten](#kommunikation-zwischen-komponenten)
 -- [Input Setter](#input-setter-4adf5b4f2eb5556e08980cb2cfc4024b9c859408)
 
-
 ## Modularisierung: 
 
 Modularisierung ist ein Prinzip, nach dem viele Systeme entwickelt werden. Die Idee besteht darin, ein komplexeres System nach dem Baukastenprinzip aus Einzelbausteinen zusammenzusetzen.
