@@ -94,3 +94,4 @@ Folgende Links führen direkt zur Angular 2 Dokumentation
 - [Kommunikation über @ViewChild](https://angular.io/docs/ts/latest/cookbook/component-communication.html#!#parent-to-view-child)
 
 
+
