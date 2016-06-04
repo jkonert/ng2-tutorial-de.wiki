@@ -10,7 +10,7 @@
 
 ## Modularisierung: 
 
-Modularisierung ist ein Prinzip, nach dem viele Systeme entwickelt werden. Die Idee besteht darin, ein komplexeres System nach dem Baukastenprinzip aus Einzelbausteinen zusammenzusetzen.
+Modularisierung ist ein Prinzip, nach dem viele Systeme entwickelt werden. Die Idee besteht darin, ein komplexeres System nach dem Baukastenprinzip aus Einzelbausteinen zusammenzusetzen. Quelle: http://www.inf-schule.de/modellierung/ooppython/bank/modularisierung/konzept_modularisierung
 
 ## Import/Export Komponenten
 
