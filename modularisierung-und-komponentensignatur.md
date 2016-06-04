@@ -59,27 +59,40 @@ Mit Hilfe des @Output Decorator kann einer Parentkomponente ein Event übergeben
 @Output muss genauso wie @Input inportiert werden. Um ein Event zu schreiben braucht man auch einen [EventEmitter](https://angular.io/docs/ts/latest/api/core/index/EventEmitter-class.html), welcher auch importiert werden muss. Beide Klassen befinden sich im angular/core. 
 
 ```javascript
-@Directive({
-  selector: 'interval-dir',
-})
-class IntervalDir {
-  @Output() everySecond = new EventEmitter();
-  constructor() {
-    setInterval(() => this.everySecond.emit("event"), 1000);
-  }
-}
+import {Component, Output, EventEmitter} from "@angular/core";
+
 @Component({
-  selector: 'app',
-  template: `
-    <interval-dir (everySecond)="everySecond()">
-    </interval-dir>
-  `,
-  directives: [IntervalDir]
+    selector: 'output',
+    template: `
+     <button (click)="sendeString()">Klick Mich!</button>
+   `
 })
-class App {
-  everySecond() { console.log('second'); }
+export class OutputComponent {
+    daten:string = 'test';
+    @Output() datenSenden = new EventEmitter();
+
+    sendeString() {
+        this.datenSenden.emit(this.daten);
+    }
 }
-bootstrap(App);
+```
+
+```javascript
+import {Component} from "@angular/core";
+import {OutputComponent} from "./output.componente";
+
+@Component({
+    selector: 'my-app',
+    template:`
+        <output (datenSenden)="datenEmpfangen($event)"></output>
+  `,
+    directives: [OutputComponent]
+})
+export class AppComponent {
+    datenEmpfangen($event){
+        console.log($event);
+    }
+}
 ```
 
 ## Kommunikation zwischen Komponenten
