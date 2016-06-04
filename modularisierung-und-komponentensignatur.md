@@ -4,6 +4,7 @@
 - [Modularisierung](#modularisierung)
 - [Import/Export Komponenten](#importexport-komponenten)
 - [@Input](#input)
+- [@Output](#output)
 - [Kommunikation zwischen Komponenten](#kommunikation-zwischen-komponenten)
 -- [Input Setter](#input-setter-4adf5b4f2eb5556e08980cb2cfc4024b9c859408)
 
@@ -50,6 +51,35 @@ Angular unterscheidet zwischen Sourcen und Targets:
 <!-- [myHighlight] ist ein Target-->
 <!--"color" ist eine Source-->
 <p [myHighlight]="color">Highlight me!</p>
+```
+
+## @Output
+
+Mit Hilfe des @Output Decorator kann einer Parentkomponente ein Event übergeben, welches Daten beinhalten kann.
+@Output muss genauso wie @Input inportiert werden. Um ein Event zu schreiben braucht man auch einen [EventEmitter](https://angular.io/docs/ts/latest/api/core/index/EventEmitter-class.html), welcher auch importiert werden muss. Beide Klassen befinden sich im angular/core. 
+
+```javascript
+@Directive({
+  selector: 'interval-dir',
+})
+class IntervalDir {
+  @Output() everySecond = new EventEmitter();
+  constructor() {
+    setInterval(() => this.everySecond.emit("event"), 1000);
+  }
+}
+@Component({
+  selector: 'app',
+  template: `
+    <interval-dir (everySecond)="everySecond()">
+    </interval-dir>
+  `,
+  directives: [IntervalDir]
+})
+class App {
+  everySecond() { console.log('second'); }
+}
+bootstrap(App);
 ```
 
 ## Kommunikation zwischen Komponenten
