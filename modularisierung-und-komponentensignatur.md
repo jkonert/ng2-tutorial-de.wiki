@@ -58,6 +58,7 @@ Angular unterscheidet zwischen Sourcen und Targets:
 Mit Hilfe des @Output Decorator kann einer Parentkomponente ein Event übergeben, welches Daten beinhalten kann.
 @Output muss genauso wie @Input inportiert werden. Um ein Event zu schreiben braucht man auch einen [EventEmitter](https://angular.io/docs/ts/latest/api/core/index/EventEmitter-class.html), welcher auch importiert werden muss. Beide Klassen befinden sich im angular/core. 
 
+ChildComponent:
 ```javascript
 import {Component, Output, EventEmitter} from "@angular/core";
 
@@ -76,7 +77,7 @@ export class OutputComponent {
     }
 }
 ```
-
+ParentComponent:
 ```javascript
 import {Component} from "@angular/core";
 import {OutputComponent} from "./output.componente";
