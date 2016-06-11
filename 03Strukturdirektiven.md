@@ -11,6 +11,11 @@
     - [ngFor](#ngfor)
 - [hilfreiche Links](#hilfreiche-links)
 
+<br><br>
+
+---
+
+<br>
 
 ## Eine Einführung in Direktiven ##
 Direktiven sind in Angular 2 für das Erstellen, Verändern und Interagieren mit HTML Elementen im DOM verantwortlich. Eine Direktive ist meistens direkt mit einem Element verknüpft und oft wird das Element selber sogar als Direktive benannt. 
@@ -19,7 +24,8 @@ Wenn Angular eine solche Direktive in einem Template findet, wird eine neue Inst
 
 So können beispielsweise eigene HTML Tags (bspw.: <my-directive>) verwendet werden um Direktiven damit zu assoziieren und so in Templates eigenen Direktiven als Erweiterung für HTML zu verwenden. 
 
-###Direktiven werden in drei Kategorien aufgeteilt:###
+#### Direktiven werden in drei Kategorien aufgeteilt: ####
+
 **Komponenten** <br>
 Kombinieren Programmlogik mit HTML Templates um Programmteile darzustellen. Komponenten werden in der Regel als HTML Elemente repräsentiert. Sie stellen kleine Teile eines Programmes dar und werden innerhalb einer Angular-Anwendung an vielen Stellen verwendet.
 
@@ -29,6 +35,11 @@ Dienen der Veränderung von HTML Elementen, Attributen, Eigenschaften und Kompon
 **[Strukturdirektiven](#strukturdirektiven)** <br>
 Dienen der Veränderung des HTML-Layouts. Typischerweise durch hinzufügen, entfernen oder manipulieren von HTML-Elementen und deren Kindern.
 
+<br><br>
+
+---
+
+<br>
 
 ## Attributdirektiven ##
 
@@ -36,10 +47,10 @@ Dienen der Veränderung von HTML Elementen, Attributen, Eigenschaften und Kompon
 
 Beispiele sind:
 
-### ngClass ###
+#### ngClass ####
 Fügt einem HTML-Element konditionell CSS-Klasse hinzu oder entfernt sie.
 
-####Beispiel
+##### Beispiele: #####
 
 ```
     <div [class.special]="isSpecial">The class binding is special</div>
@@ -56,10 +67,10 @@ Fügt einem HTML-Element konditionell CSS-Klasse hinzu oder entfernt sie.
     <div [ngClass]="setClasses()">This div is saveable and special</div>
 ```
 
-### ngStyle ###
+#### ngStyle ####
 Ändert die Style Eigenschaften eines HTML-Elements äbhängig vom zugehörigen Ausdruck. 
 
-####Beispiele:####
+##### Beispiele: #####
 Ändert den Hintergrund von \<p> auf 'lime'.
 
 ```
@@ -72,13 +83,21 @@ Fügt einem HTML-Element konditionell CSS-Klasse hinzu oder entfernt sie.
     <button [style.color] = "isSpecial ? 'red' : 'green'">Red</button>
 ```
 
+<br><br>
+
+---
+
+<br>
+
 ## Strukturdirektiven ##
 Dienen der Veränderung des HTML-Layouts. Typischerweise durch hinzufügen, entfernen oder manipulieren von HTML-Elementen und deren Kindern.
 
 Beispiele sind:
 
-### ngIf ###
+#### ngIf ####
 Alle Elemente mit einer ngIf Direktive werden abhängig vom jeweiligen boolschen Ausdruck entweder vom DOM entfernt oder hinzugefügt.
+
+##### Beispiele: #####
 
 'template'-Syntax:
 
@@ -94,9 +113,11 @@ Alle Elemente mit einer ngIf Direktive werden abhängig vom jeweiligen boolschen
     <div *ngIf="currentHero">Hello, {{currentHero.firstName}}</div>
 ```
 
-### ngSwitch ###
+#### ngSwitch ####
 
 Fügt dem DOM ein Element aus einer Reihe möglicher Elemente hinzu äbhängig davon welcher Ausdruck zutrifft.
+
+##### Beispiele: #####
 
 'template'-Syntax:
 
@@ -123,9 +144,11 @@ Fügt dem DOM ein Element aus einer Reihe möglicher Elemente hinzu äbhängig d
 ```
 
 
-### ngFor ###
+#### ngFor ####
 
 Lädt ein Template je einmal pro Element aus einem interierbaren Objekt und fügt es dem DOM hinzu. Dabei wird der Kontext jedes Elementes auf es selbst beschränkt. Möglichst sollte ein „TrackBy“ zur Identifizierung der Elemente eingebunden werden um Angular den Umgang zu erleichtern und die Laufzeit zu verbessern.
+
+##### Beispiele: #####
 
 'template'-Syntax:
 
@@ -154,6 +177,11 @@ TrackBy:
 
 ```
 
+<br><br>
+
+---
+
+<br>
 
 ## hilfreiche Links ##
 
