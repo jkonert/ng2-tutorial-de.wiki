@@ -10,7 +10,6 @@
     - [ngSwitch](#ngswitch)
     - [ngFor](#ngfor)
 - [hilfreiche Links](#hilfreiche-links)
-- zugehöriger [Commit](https://cgmgit.beuth-hochschule.de/ng2-wf/tour-of-heroes/commit/cc4795ef222801b250541d64ed2b2453379d3226) in der tour-of-heros
 
 <br><br>
 
@@ -192,7 +191,7 @@ https://angular.io/docs/ts/latest/guide/structural-directives.html
 
 https://angular.io/docs/ts/latest/guide/glossary.html
 
-
+zugehöriger [Commit](https://cgmgit.beuth-hochschule.de/ng2-wf/tour-of-heroes/commit/cc4795ef222801b250541d64ed2b2453379d3226) in der tour-of-heros
 
 
 ***Autor: Jonathan Stoye***
