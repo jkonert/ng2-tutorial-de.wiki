@@ -1,8 +1,8 @@
-## Dependency Injection ##
+# Dependency Injection #
 
 Um zu verstehen wie Services und Data Providers funktionieren müssen wir zunächst klären was Dependency Injection ist, wie diese im allgemeinen Funktioniert und wie Sie in Angular funktioniert. 
 
-### Was ist DI eigentlich? ###
+## Was ist DI eigentlich? 
 
 DI ist ein wichtiges Anwendungs Design Muster und angular bringt sein eigenes DI framework mit sich. Es ist praktisch unmöglich eine angular app ohne DI zu entwickeln .
 DI bedeutet eigentlich nichts anderes, als Abhängigkeiten zu konkreten Implementierungen aufzulösen indem man mit Interfaces, Constructor Injection oder Setter Injection arbeitet. Das sorgt dafür, dass die aufrufende Komponente oder Klasse die Abhängigkeiten an die aufgerufene Komponente oder Klasse zur Laufzeit übergibt und Abhängigkeiten somit  nicht statisch z.B. im Constructor erzeugt werden.
@@ -78,14 +78,70 @@ export class Car {
 
 Unser `Car` Klasse erstellt keine eigenen Instanzen von `Engine` und `Tires`mehr. Es konsumiert diese nur noch. Wir haben somit die Abhängigkeiten von der Klasse `Car` entkoppelt und wir können jede art von Motor oder Reifen übergeben, solange diese den generellen API Anforderungen von `Engine` oder `Tires` entsprechen.
 
- 
+# Services und  Data Providers
 
- 
+## Wozu Services? 
 
+Unsere Toure of Heroes Anwendung entwickelt sich weiter und wir fügen in der Zukunft noch weitere Komponenten hinzu. 
+Mehrere dieser Komponenten brauchen einen Zugriff auf unsere Hero-Daten und wir möchten die Daten nicht immer und immer wieder kopieren um Sie allen Komponenten verfügbar zu machen. 
+Stattdessen möchten wir gerne einen einzigen wiederverwendbaren  Service den wir als Abhängigkeit an unsere Komponenten übergeben können. 
 
+## Erstellen eines HeroService 
 
+Wir erstellen eine Klasse HeroService und exportieren Sie damit andere Sie importieren können:
 
+```typescript
+import { Injectable } from '@angular/core';
 
+@Injectable()
+export class HeroService {
+  getHeroes() {
+     return  [
+           ....
+           {id: 11, name: 'Mr. Nice'},
+           {id: 12, name: 'Narco'},
+         ....
+     ];
+  }
+}
+```
+
+Wir haben eine Angular Funktion namens `Injectable`importiert und haben diese mit dem `@Injectable()`decorator angewendet. 
+
+Dieser Decorator erstellt meta Daten über unseren Service, diese werden von Angular gebraucht um weitere Abhängigkeiten in diesen Service einzufügen. 
+
+Im moment hat unserer `HeroService` keine  weiteren Abhängigkeiten. Wir könnten den Decorator also auch weg lassen und alles würde funktionieren. Es ist allerdings guter Stil  `@Injectable()` bei Services immer anzuwenden um unsere Services zukunftssicher zu machen und spätere Fehler vermeiden. 
+
+## Injezieren des HeroService 
+
+```typescript
+import { Component, OnInit } from '@angular/core';
+import { Hero } from './hero';
+import { HeroDetailComponent } from './hero-detail.component';
+import { HeroService } from './hero.service';
+@Component({
+  selector: 'my-app',
+  template:`
+    ...
+  `,
+  styles: [`
+       ...
+  `],
+  directives: [ ... ],
+  providers: [HeroService]
+})
+export class AppComponent {
+  title = 'Tour of Heroes';
+  heroes: Hero[];
+  constructor(private heroService: HeroService) { }
+
+  getHeroes() {
+    ...
+  }
+}
+```
+
+Das hinzufügen der Zeilen`providers: [HeroService]` und  ` constructor(private heroService: HeroService) { }` ist alles was nötig ist um den HeroService als Abhängigkeit in unsere `AppComponent` zu injezieren. 
 
 
 
