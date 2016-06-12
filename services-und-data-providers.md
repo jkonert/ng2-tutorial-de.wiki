@@ -142,7 +142,14 @@ export class AppComponent {
 ```
 
 Das hinzufügen der Zeilen`providers: [HeroService]` und  ` constructor(private heroService: HeroService) { }` ist alles was nötig ist um den HeroService als Abhängigkeit in unsere `AppComponent` zu injezieren. 
-
+Wir können nun unserem `HeroService` z.B. in der  Mehtode `getHeroes`der `AppComponent` verwenden:
+```typescript
+...
+  getHeroes() {
+    this.heroes = this.heroService.getHeroes();
+  }
+...
+```
 
 
 
