@@ -151,9 +151,13 @@ Wir können nun unserem `HeroService` z.B. in der  Mehtode `getHeroes`der `AppCo
 ...
 ```
 
+#Angular Injectoren - der Injector Baum
 
-
-
+Wir haben nun bereits ein grundlegendes Verständnis für DI und die Anwendung von DI. Wir wissen jedoch noch nicht wie DI in Angular nun konkret funktioniert und was eigentlich passiert wenn wir wie im Beispiel weiter oben den HeroService in die AppComponent Injeziert. 
+ 
+@TODO - Injector Baum  
+@TODO -  Beispiel für Nicht-Singleton services ( Edit View ) 
+@TODO - Fazit (Conclusion)
 
 
 
