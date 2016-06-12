@@ -1,0 +1,97 @@
+## Dependency Injection ##
+
+Um zu verstehen wie Services und Data Providers funktionieren müssen wir zunächst klären was Dependency Injection ist, wie diese im allgemeinen Funktioniert und wie Sie in Angular funktioniert. 
+
+### Was ist DI eigentlich? ###
+
+DI ist ein wichtiges Anwendungs Design Muster und angular bringt sein eigenes DI framework mit sich. Es ist praktisch unmöglich eine angular app ohne DI zu entwickeln .
+DI bedeutet eigentlich nichts anderes, als Abhängigkeiten zu konkreten Implementierungen aufzulösen indem man mit Interfaces, Constructor Injection oder Setter Injection arbeitet. Das sorgt dafür, dass die aufrufende Komponente oder Klasse die Abhängigkeiten an die aufgerufene Komponente oder Klasse zur Laufzeit übergibt und Abhängigkeiten somit  nicht statisch z.B. im Constructor erzeugt werden.
+
+## Wozu überhaut DI?
+
+In einem herkömmlichen objekt orientierten Programm  ist jedes Objekt selbst dafür zuständig , seine Abhängigkeiten, also andere benötigte Objekte und Resourccen, zu verwalten. Dafür muss jeden Objekt Kenntnisse seiner Umgebung haben, die es zur Erfüllung seiner Aufgabe eigentlich garnicht benötigen würde. 
+Mit DI ist es möglich die Verantwortlichkeit für den Aufbau des Abhängigkeitsnetzes zwischen Objekten eines Programmes aus den einzelnen Klassen in eine zentrale Komponenten zu überführen. Somit ist es möglich Software entsprechend des [Single-Responsibility-Prinzips](https://de.wikipedia.org/wiki/Single-Responsibility-Prinzip) zu entwerfen.
+
+Konkreter erleichtert DI vor allem die Entkopplung der Systemkomponenten und sind die Komponenten in einem Software System loser gekoppelt führt das zu einer verbesserten Testbarkeit. Weitere Vorteile sind u.a. die Steigerung der Code Lesbarkeit bzw. Verständlichkeit und eine gesteigerte Qualität durch die Verringerung der Komplexität.
+
+Ein sehr zu empfehlendes abstraktes Beispiel der DI ist [Die Metapher mit dem Meister und dem Lehrling](https://blogs.msdn.microsoft.com/dmx/2014/10/14/was-ist-eigentlich-dependency-injection-di/) von [Daniel Meixner](https://social.msdn.microsoft.com/profile/DanielMeixner) 
+
+## Vorteile von DI erklärt in TypeScript
+
+Lasst uns mit dem folgenden Code anfangen: 
+
+```typescript
+export class Car {
+  public engine: Engine;
+  public tires: Tires;
+  public description = 'No DI';
+  constructor() {
+    this.engine = new Engine();
+    this.tires = new Tires();
+  }
+  // Method using the engine and tires
+  drive() {
+    return `${this.description} car with ` +
+      `${this.engine.cylinders} cylinders and ${this.tires.make} tires.`
+  }
+}
+```
+
+Unsere Klasse `Car` erzeugt alles was es braucht in in seinem Constructor, also wo liegt eigentlich das Problem dabei? 
+
+Das Problem ist das unser `Car` nicht flexibel, gekoppelt und schwer testbar ist. 
+
+`Car` braucht eine Engine und Tires aber anstatt nach Ihnen zu fragen erstellt es seine eigenen 2 Kopien von diesen zwei sehr spezifischen Klassen `Engine` und `Tires`. 
+
+Abwer wo liegt den nun das Problem? 
+
+Was passiert wenn die `Engine` Klasse weiterentwickelt wird und der Constructor neue Parameter benötigt?  Unser Klasse funktioniert nicht mehr und wird es auch nie wieder sofern wie Sie nicht ändern und den code mit etwas wie z.B.  `this.engine = new Engine(theNewParameter)` anpassen. 
+Eigentlich sollte es für die Implementierung der  Klasse `Car` völlig egal sein was für Constructor-Parameter die Klasse `Engine` hat aber durch den Code den wir oben geschrieben haben, erzeugen wir diese enge, unerwünschte Kopplung der beiden Klassen.
+
+Und was passiert wenn wir die Marke unserer Reifen ändern wollen? Schade, wir sind an die `Tires` Implementierung gebunden und müssen die Marke nehmen die `Tires` erstellt.  Jetzt sagt ihr vielleicht, kein Problem dann ändern wir die Implementierung der Klasse `Tires`. Aber moment wird Tires vielleicht noch von LKW's, Bussen oder Flugzeugen benutzt?  Ich denke ihr versteht and diesem Punkt wie Unflexibel diese Implementierung von `Car`  ist.
+
+Im moment hat jedes unserer Autos seinen eigenen Motor und Motoren können nicht mit anderen Autos geteilt werden. Das mag zwar in dem konkreten Beispiel eines Automotors sinn machen aber man kann sich leicht andere Abhängigkeiten vorstellen die teilbar seien sollten, wie z.B. eine onboard WiFi Verbindung zum Service-Center des Herstellers. Unser Auto ist einfach nicht flexibel und es kann keinen seiner Services mit anderen Autos teilen. 
+
+Die Probleme gehen beim Entwickeln von tests weiter. Ist es möglich neue Instanzen von `Engine` in einer Testumgebung zu erstellen? Welche Abhängigkeiten hat `Engine`?  Wovon hängen wiederum die Abhängigkeiten ab? Macht eine neue Instanz von `Engine` asynchrone requests an den Server? 
+Was ist wenn unsere Klasse `Car`  Fehlermeldungen anzeigen soll wenn der Druck im Reifen niedrig ist? Wie können wir testen ob tatsächlich Fehlermeldungen ausgegeben werden wenn wir keine `Tires` Objekte innerhalb des Tests übergeben können? 
+
+Kurz gesagt: Wir haben keine Kontrolle über verstecke Abhängigkeiten und dieser Umstand macht unser Klasse schwer testbar. 
+
+***
+
+Aber wie können wir die Klasse flexibel, robust und testbar machen? 
+  
+Ganz einfach: 
+
+```typescript
+export class Car {
+  public description = 'DI';
+  constructor(public engine: Engine, public tires: Tires) {
+  }
+  // Method using the engine and tires
+  drive() {
+    return `${this.description} car with ` +
+      `${this.engine.cylinders} cylinders and ${this.tires.make} tires.`
+  }
+}
+```
+
+Unser `Car` Klasse erstellt keine eigenen Instanzen von `Engine` und `Tires`mehr. Es konsumiert diese nur noch. Wir haben somit die Abhängigkeiten von der Klasse `Car` entkoppelt und wir können jede art von Motor oder Reifen übergeben, solange diese den generellen API Anforderungen von `Engine` oder `Tires` entsprechen.
+
+ 
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
