@@ -153,13 +153,26 @@ Wir können nun unserem `HeroService` z.B. in der  Mehtode `getHeroes`der `AppCo
 
 # Angular Injectoren - der Injector Baum
 
-Wir haben nun bereits ein grundlegendes Verständnis für DI und die Anwendung von DI. Wir wissen jedoch noch nicht wie DI in Angular nun konkret funktioniert und was eigentlich passiert wenn wir wie im Beispiel weiter oben den HeroService in die AppComponent Injeziert. 
- 
-# Todos
-@TODO - Injector Baum  
-@TODO -  Beispiel für Nicht-Singleton services ( Edit View ) 
-@TODO - Fazit (Conclusion)
+Wir haben nun bereits ein grundlegendes Verständnis für DI und die Anwendung von DI. Wir wissen jedoch noch nicht wie DI in Angular nun konkret funktioniert und was eigentlich passiert wenn wir wie im Beispiel weiter oben den HeroService in die AppComponent Injezieren. 
 
+## Injector Baum
 
+Wenn ein Service als `Provider`in einer Komponente registriert wird, erhält diese Komponente eine *neue Instanz* des Services, ein **Singleton**. Alle Kind-Komponenten dieser Komponente haben ebenfalls Zugriff auf diese Instanz und müssen deshalb keine neue Instanz erstellen. Das heißt dann, wenn ein Service im `HeroesApp` (s. untere Abbildung) registriert wird, steht eine Instanz dieses Services in der **gesamten** Applikation zur Verfügung. Wenn allerdings `HeroesListComponent` eine eigene Instanz des gleichen Services erstellt, wird die hierarchisch oberere Instanz überschrieben mit der unteren.
 
+![Komponenten-Baum-Struktur](/uploads/b2a5de840fe60019854f9904114bde02/Screen_Shot_2016-06-13_at_2.29.58_PM.png)
+
+## Beispiel für Nicht-Singleton Services
+
+Es macht nicht immer Sinn, dass sich mehrere Komponenten den gleichen Service als Singleton teilen. Ein Anwendungsfall dafür wäre, wenn mehrere Heroes gleichzeitig editierbar sind, die Editierung bestätigt oder abgebrochen werden kann, und in den alten Zustand zurückgekehrt wird.
+
+# Fazit
+
+* Services sind dazu da, unserer App Daten (in der Regel durch AJAX-Aufrufe und Zurückgeben eines `Promise`) bereitzustellen.
+* Services werden mittels `Dependency Injection` an unsere Komponenten übergeben, indem sie als `Provider` registriert werden.
+* Dessen Kind-Komponenten haben automatisch Zugriff auf das gleiche `Singleton`.
+* Services können eigene Dependencies haben und benötigen dafür den Decorator `@Injectable`.
+
+.
+.
+.
 
