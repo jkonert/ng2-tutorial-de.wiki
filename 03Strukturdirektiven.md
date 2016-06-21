@@ -1,14 +1,14 @@
 # 03 Struktur- und Attributdirektiven #
 
 ## Inhalt ##
-- [Eine Einführung in Direktiven](#eineeinführungindirektiven)
+- [Eine Einführung in Direktiven](#eine-einführung-in-direktiven)
 - [Attributdirektiven](#attributdirektiven)
-    - [ngClass](#ngclass)
-    - [ngStyle](#ngstyle)
+    - [ngClass](#ngclass-commit)
+    - [ngStyle](#ngstyle-no-commit)
 - [Strukturdirektiven](#strukturdirektiven)
-    - [ngIf](#ngif)
-    - [ngSwitch](#ngswitch)
-    - [ngFor](#ngfor)
+    - [ngIf](#ngif-commit)
+    - [ngSwitch](#ngswitch-commit)
+    - [ngFor](#ngfor-commit)
 - [hilfreiche Links](#hilfreiche-links)
 
 <br><br>
