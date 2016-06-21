@@ -67,7 +67,7 @@ Fügt einem HTML-Element konditionell CSS-Klasse hinzu oder entfernt sie.
     <div [ngClass]="setClasses()">This div is saveable and special</div>
 ```
 
-#### ngStyle ([Commit](https://cgmgit.beuth-hochschule.de/ng2-wf/tour-of-heroes/commit/cc4795ef222801b250541d64ed2b2453379d3226#3ef7e3ab544a449b1644e69dbfce8b1c23808779_23_18)) ####
+#### ngStyle (no Commit) ####
 Ändert die Style Eigenschaften eines HTML-Elements äbhängig vom zugehörigen Ausdruck. 
 
 ##### Beispiele: #####
@@ -94,7 +94,7 @@ Dienen der Veränderung des HTML-Layouts. Typischerweise durch hinzufügen, entf
 
 Beispiele sind:
 
-#### ngIf ([Commit](https://cgmgit.beuth-hochschule.de/ng2-wf/tour-of-heroes/commit/cc4795ef222801b250541d64ed2b2453379d3226#3ef7e3ab544a449b1644e69dbfce8b1c23808779_23_18)) ####
+#### ngIf ([Commit](https://cgmgit.beuth-hochschule.de/ng2-wf/tour-of-heroes/commit/cc4795ef222801b250541d64ed2b2453379d3226#3ef7e3ab544a449b1644e69dbfce8b1c23808779_23_25)) ####
 Alle Elemente mit einer ngIf Direktive werden abhängig vom jeweiligen boolschen Ausdruck entweder vom DOM entfernt oder hinzugefügt.
 
 ##### Beispiele: #####
@@ -113,7 +113,7 @@ Alle Elemente mit einer ngIf Direktive werden abhängig vom jeweiligen boolschen
     <div *ngIf="currentHero">Hello, {{currentHero.firstName}}</div>
 ```
 
-#### ngSwitch ([Commit](https://cgmgit.beuth-hochschule.de/ng2-wf/tour-of-heroes/commit/cc4795ef222801b250541d64ed2b2453379d3226#3ef7e3ab544a449b1644e69dbfce8b1c23808779_23_18)) ####
+#### ngSwitch ([Commit](https://cgmgit.beuth-hochschule.de/ng2-wf/tour-of-heroes/commit/cc4795ef222801b250541d64ed2b2453379d3226#80af61d562ce120c098d6b9a0495671cc359c7a5_20_35)) ####
 
 Fügt dem DOM ein Element aus einer Reihe möglicher Elemente hinzu äbhängig davon welcher Ausdruck zutrifft.
 
@@ -144,7 +144,7 @@ Fügt dem DOM ein Element aus einer Reihe möglicher Elemente hinzu äbhängig d
 ```
 
 
-#### ngFor ([Commit](https://cgmgit.beuth-hochschule.de/ng2-wf/tour-of-heroes/commit/cc4795ef222801b250541d64ed2b2453379d3226#3ef7e3ab544a449b1644e69dbfce8b1c23808779_23_18)) ####
+#### ngFor ([Commit](https://cgmgit.beuth-hochschule.de/ng2-wf/tour-of-heroes/commit/cc4795ef222801b250541d64ed2b2453379d3226#3ef7e3ab544a449b1644e69dbfce8b1c23808779_23_17)) ####
 
 Lädt ein Template je einmal pro Element aus einem interierbaren Objekt und fügt es dem DOM hinzu. Dabei wird der Kontext jedes Elementes auf es selbst beschränkt. Möglichst sollte ein „TrackBy“ zur Identifizierung der Elemente eingebunden werden um Angular den Umgang zu erleichtern und die Laufzeit zu verbessern.
 
