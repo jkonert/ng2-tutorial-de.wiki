@@ -1,7 +1,7 @@
 # 03 Struktur- und Attributdirektiven #
 
 ## Inhalt ##
-- [Eine Einführung in Komponenten](#eineeinführunginkomponenten)
+- [Eine Einführung in Direktiven](#eineeinführungindirektiven)
 - [Attributdirektiven](#attributdirektiven)
     - [ngClass](#ngclass)
     - [ngStyle](#ngstyle)
@@ -170,7 +170,7 @@ Lädt ein Template je einmal pro Element aus einem interierbaren Objekt und füg
     </div>
 ```
 
-TrackBy:
+TrackBy (in der zugehörigen Klasse):
 
 ```
     trackByHeroes(index: number, hero: Hero) { return hero.id; }
