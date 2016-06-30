@@ -25,7 +25,10 @@
 3. [Struktur- und Attributdirektiven](03Strukturdirektiven)
  - von Jonathan Stoye
 
-3. [Modularisierung und Komponentensignatur](modularisierung und komponentensignatur)
+4. [Modularisierung und Komponentensignatur](modularisierung und komponentensignatur)
  - von Andreas Burger
+
+5. [Services, Providers und  ngOnInit](services und data providers)
+ - von Mohamad Kamawall, David Kaatz, Lennart Lehmann
 
 ...
