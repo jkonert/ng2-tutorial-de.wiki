@@ -31,4 +31,7 @@
 5. [Services, Providers und  ngOnInit](services und data providers)
  - von Mohamad Kamawall, David Kaatz, Lennart Lehmann
 
+7. [Style und Pipes](Styles und pipes)
+ - von Jörg Kandziora
+
 ...
