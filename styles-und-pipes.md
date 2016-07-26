@@ -4,7 +4,7 @@
 - [Styles Einbinden](#styles-einbinden)
 - [Was sind Pipes](#was-sind-pipes)
 - [Pipes benutzen](#pipes-benutzen)
-- [Pipes erweitern](#pipes-erwitern)
+- [Pipes erweitern](#pipes-erweitern)
 - [Weitere Standard Pipes](#standard-pipes)
 - [Pure und Impure Pipes](#pure-impure-pipes)
 - [Weiterführende Links](#weiterführende-links)
