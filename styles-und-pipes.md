@@ -121,7 +121,4 @@ https://medium.com/front-end-hacking/angular-2-let-s-talk-about-pipes-ng-filter-
 
 http://briantroncone.com/?p=623
 
-
-
-
 ***Autor : Jörg Kandziora***
