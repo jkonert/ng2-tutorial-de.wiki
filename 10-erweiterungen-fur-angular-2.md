@@ -170,4 +170,6 @@ export class Tabset {
 }
 ```
 
-Wir haben jetzt mit ```this.tabs``` eine Referenz auf die alle Tab-Children. <b>Wichtig: </b> auf diese Referenz sollte erst im LifeCycle Hook AfterContentInit zugegriffen werden, da vorher nicht garantiert werden kann, dass auch wirkluche alle Childs bereits initialisiert wurden. In unserem weil setzen wir aus der Liste das erste Element auf ~active~. 
+Wir haben jetzt mit ```this.tabs``` eine Referenz auf die alle Tab-Children. <b>Wichtig: </b> auf diese Referenz sollte erst im LifeCycle Hook AfterContentInit zugegriffen werden, da vorher nicht garantiert werden kann, dass auch wirkluche alle Childs bereits initialisiert wurden. In unserem weil setzen wir aus der Liste das erste Element auf active.
+
+<b>Achtung: Queries gelten in der aktuellen Ng2 Version als depricated!</b> 
