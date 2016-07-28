@@ -25,13 +25,23 @@
 3. [Struktur- und Attributdirektiven](03Strukturdirektiven)
  - von Jonathan Stoye
 
-4. [Modularisierung und Komponentensignatur](modularisierung und komponentensignatur)
+4. [Modularisierung und Komponentensignatur](modularisierung-und-komponentensignatur)
  - von Andreas Burger
 
-5. [Services, Providers und  ngOnInit](services und data providers)
+5. [Services, Providers und  ngOnInit](services-und-data-providers)
  - von Mohamad Kamawall, David Kaatz, Lennart Lehmann
 
-7. [Style und Pipes](Styles und pipes)
- - von Jörg Kandziora
+6. [HTTP in Angular2 ](06.http)
+ - von Alessandro Furkim, Jorge Ayala
 
-...
+7. ...
+ - von ...
+
+8. [Routing in Angular 2](08routing)
+ - von Daniel Schleußner,  Andreas Kiauka
+
+9. [Formulare und Validierung](formulare-und-validierung)
+ - von Yeong-Cheol Jang
+
+10. ...
+ -  von ...

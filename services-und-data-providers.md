@@ -1,3 +1,17 @@
+# 05 Services und Data Providers
+
+## Ziele
+- eigene Services schreiben, die Daten anbieten
+- verstehen was Dependency Injection ist und was es damit zu tun hat
+- Nutzung von Providers
+- lernen wie asynchrone Services umgesetzt werden können
+
+## Inhalt:
+- [Dependency Injection](#dependency-injection)
+- [Services und Data Providers](#services-und-data-providers)
+- [Angular Injectoren](#angular-injectoren-der-injector-baum)
+- [Fazit](#fazit)
+
 # Dependency Injection #
 
 Um zu verstehen wie Services und Data Providers funktionieren müssen wir zunächst klären was Dependency Injection ist, wie diese im allgemeinen Funktioniert und wie Sie in Angular funktioniert. 
@@ -88,7 +102,7 @@ Stattdessen möchten wir gerne einen einzigen wiederverwendbaren  Service den wi
 
 ## Erstellen eines HeroService 
 
-Wir erstellen eine Klasse HeroService und exportieren Sie damit andere Sie importieren können:
+Wir erstellen eine Klasse HeroService und exportieren Sie damit andere Sie importieren können (Commit 82826692):
 
 ```typescript
 import { Injectable } from '@angular/core';
@@ -142,7 +156,7 @@ export class AppComponent {
 ```
 
 Das hinzufügen der Zeilen`providers: [HeroService]` und  ` constructor(private heroService: HeroService) { }` ist alles was nötig ist um den HeroService als Abhängigkeit in unsere `AppComponent` zu injezieren. 
-Wir können nun unserem `HeroService` z.B. in der  Mehtode `getHeroes`der `AppComponent` verwenden:
+Wir können nun unserem `HeroService` z.B. in der  Mehtode `getHeroes`der `AppComponent` verwenden (Commit 82826692) :
 ```typescript
 ...
   getHeroes() {
