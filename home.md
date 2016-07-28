@@ -34,8 +34,8 @@
 6. [HTTP in Angular2 ](06.http)
  - von Alessandro Furkim, Jorge Ayala
 
-7. ...
- - von ...
+7. [Styles und Pipes](styles-und-pipes)
+ - von Jörg Kandziora
 
 8. [Routing in Angular 2](08routing)
  - von Daniel Schleußner,  Andreas Kiauka
@@ -43,5 +43,5 @@
 9. [Formulare und Validierung](formulare-und-validierung)
  - von Yeong-Cheol Jang
 
-10. ...
- -  von ...
+10. [Angular Erweitern mit Attributdirektiven](10-erweiterungen-fur-angular-2)
+ -  von Helge Wieding
