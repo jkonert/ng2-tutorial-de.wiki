@@ -1,9 +1,16 @@
-# Themenüberblick:
+# Eine Einführung in AngularJS 2
 
-*Das Wiki dient dem Ziel eine ~knappe~ Deutsche EInführung in AngularJS2 zu geben. Verweisen Sie daher durchaus für Details auf das [existierende Tour of Heroes Tutorial in English](https://angular.io/docs/ts/latest/tutorial/). Die hier entstehenden Tutorials sollen jedoch eigenständig nachvollziehbar sein. Kopieren Sie daher auch Screenshots und Codebeispiel entsprechend (Angabe der Quelle als Referenz nicht vergessen).*
+**Am Besten beherrscht man ein Framework, wenn man es benutzt.** Das englischsprachige Tour-of-Heroes Tutorial ist gut und wird hier als Basis verwendet und vertieft. Da es keine deutsche Tutorial-Seite gab, entstand dieses Wiki mit passendem Code-Repository für Sie **auf Deutsch**.
 
----
+## Fehler gefunden?
+Egänzen Sie gerne selbst direkt die Wiki-Seiten oder schreibe Sie eine Nachricht.
 
+## Credits
+- Die einzelnen Themenseiten verweisen auf Originalseiten des [existierende Tour of Heroes Tutorial in English](https://angular.io/docs/ts/latest/tutorial/).  
+- Diese Tutorial-Seiten entstanden zwischen April und Juni 2016 im Kurs "AngularJS" an der Beuth Hochschule Berlin.   
+- Der Code und die Beispiele basieren auf ng2-rc1 (Release Candidate 1).
+
+# Inhalt
 ## Einführung und Setup
 
 0.1 [Einführung in ECMAScript6](ECMAScript6)  (Vorbereitung für TypeScript)
