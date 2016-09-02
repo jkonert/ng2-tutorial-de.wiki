@@ -1,4 +1,4 @@
-# 03 Data Binding und Direktiven
+# Data Binding und Direktiven
 
 
 ## Inhalt
