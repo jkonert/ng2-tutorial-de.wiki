@@ -3,8 +3,7 @@ Anmerkungen: anders als unser Vortrag basiert dieser Wiki-Eintrag nicht
 auf dem RC1 Router von Angular 2, sondern auf dem Router "3.0.0-beta.1".
 
 Wir haben basierend auf unserem ursprünglichen Branch einen neuen Branch angelegt und unsere Tour of Heroes mit
-dem neuen Router realisiert: f954d07
-
+dem neuen Router realisiert: [f954d07](https://github.com/jkonert/ng2-tutorial-de/commit/f954d07839e71501745b1e60df5f7faa0ea942c3)  
 Die Versionsnummer "3.0.0-beta.1" lässt darauf schließen, dass zumindest grundlegendes (hoffentlich)
 nicht mehr geändert wird.
 
