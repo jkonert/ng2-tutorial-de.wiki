@@ -17,33 +17,33 @@ Egänzen Sie gerne selbst direkt die Wiki-Seiten oder schreibe Sie eine Nachrich
 # Inhalt
 ## Einführung und Setup
 
-0.1 [Einführung in ECMAScript6](ECMAScript6)  (Vorbereitung für TypeScript) - von  J. Konert
+0.1 [Einführung in ECMAScript6](0.1-ECMAScript6)  (Vorbereitung für TypeScript) - von  J. Konert
 
-0.2 [Setup für AngularJS2](AngularJS2Setup) mit WebStorm - von  J. Konert
+0.2 [Setup für AngularJS2](0.2-AngularJS2Setup) mit WebStorm - von  J. Konert
 
 ---
 ## Starten mit Angular2
 
-1. [Einführung in TypeScript](01TypeScript) - geschrieben von einem Studierenden
+1. [Einführung in TypeScript](01-TypeScript) - geschrieben von einem Studierenden
 
-2. [Binding und Direktiven](02Binding) - von Jules Döring und einem weitere Studierenden
+2. [Binding und Direktiven](02-Binding) - von Jules Döring und einem weitere Studierenden
 
 
-3. [Struktur- und Attributdirektiven](03Strukturdirektiven) - von Jonathan Stoye
+3. [Struktur- und Attributdirektiven](03-Strukturdirektiven) - von Jonathan Stoye
 
-4. [Modularisierung und Komponentensignatur](modularisierung-und-komponentensignatur) - geschrieben von einem Studierenden
+4. [Modularisierung und Komponentensignatur](04-Modularisierung) - geschrieben von einem Studierenden
 
-5. [Services, Providers und  ngOnInit](services-und-data-providers) - von Mohamad Kamawall, Lennart Lehmann und eine weiteren Studierenden
+5. [Services, Providers und  ngOnInit](05-Services) - von Mohamad Kamawall, Lennart Lehmann und eine weiteren Studierenden
 
-6. [HTTP in Angular2 ](06.http) - von Alessandro Furkim, Jorge Ayala
+6. [HTTP in Angular2 ](06-Http.http) - von Alessandro Furkim, Jorge Ayala
 
-7. [Styles und Pipes](styles-und-pipes) - geschrieben von einem Studierenden
+7. [Styles und Pipes](07-Styles-und-Pipes) - geschrieben von einem Studierenden
 
-8. [Routing in Angular 2](08routing)  - von Daniel Schleußner und einem weiteren Studierenden
+8. [Routing in Angular 2](08-Routing)  - von Daniel Schleußner und einem weiteren Studierenden
 
-9. [Formulare und Validierung](formulare-und-validierung) - geschrieben von einem Studierenden
+9. [Formulare und Validierung](09-Formulare-und-Validierung) - geschrieben von einem Studierenden
 
-10. [Angular Erweitern mit Attributdirektiven](10-erweiterungen-fur-angular-2) -  geschrieben von einem Studierenden
+10. [Angular Erweitern mit Attributdirektiven](10-ng2-Erweiterungen) -  geschrieben von einem Studierenden
 
 
 ---
