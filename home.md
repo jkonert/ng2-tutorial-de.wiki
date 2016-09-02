@@ -17,11 +17,9 @@ Egänzen Sie gerne selbst direkt die Wiki-Seiten oder schreibe Sie eine Nachrich
 # Inhalt
 ## Einführung und Setup
 
-0.1 [Einführung in ECMAScript6](ECMAScript6)  (Vorbereitung für TypeScript)
-  - von  J. Konert
+0.1 [Einführung in ECMAScript6](ECMAScript6)  (Vorbereitung für TypeScript) - von  J. Konert
 
-0.2 [Setup für AngularJS2](AngularJS2Setup) mit WebStorm
-  - von  J. Konert
+0.2 [Setup für AngularJS2](AngularJS2Setup) mit WebStorm - von  J. Konert
 
 ---
 ## Starten mit Angular2
