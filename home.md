@@ -28,14 +28,13 @@ Egänzen Sie gerne selbst direkt die Wiki-Seiten oder schreibe Sie eine Nachrich
 
 2. [Binding und Direktiven](02-Binding) - von Jules Döring und einem weitere Studierenden
 
-
 3. [Struktur- und Attributdirektiven](03-Strukturdirektiven) - von Jonathan Stoye
 
 4. [Modularisierung und Komponentensignatur](04-Modularisierung) - geschrieben von einem Studierenden
 
 5. [Services, Providers und  ngOnInit](05-Services) - von Mohamad Kamawall, Lennart Lehmann und eine weiteren Studierenden
 
-6. [HTTP in Angular2 ](06-Http.http) - von Alessandro Furkim, Jorge Ayala
+6. [HTTP in Angular2 ](06-Http) - von Alessandro Furkim, Jorge Ayala
 
 7. [Styles und Pipes](07-Styles-und-Pipes) - geschrieben von einem Studierenden
 
