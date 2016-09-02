@@ -1,4 +1,4 @@
-# 01 Erweiterungen für Angular 2
+# 10 Erweiterungen für Angular 2
 
 ## Inhalt:
 * [Attribut Direktive](#attribut-direktive)
