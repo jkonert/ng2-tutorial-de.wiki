@@ -185,8 +185,3 @@ Es macht nicht immer Sinn, dass sich mehrere Komponenten den gleichen Service al
 * Services werden mittels `Dependency Injection` an unsere Komponenten übergeben, indem sie als `Provider` registriert werden.
 * Dessen Kind-Komponenten haben automatisch Zugriff auf das gleiche `Singleton`.
 * Services können eigene Dependencies haben und benötigen dafür den Decorator `@Injectable`.
-
-.
-.
-.
-
