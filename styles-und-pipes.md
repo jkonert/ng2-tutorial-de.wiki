@@ -120,5 +120,3 @@ https://angular.io/docs/ts/latest/guide/pipes.html
 https://medium.com/front-end-hacking/angular-2-let-s-talk-about-pipes-ng-filter-in-angular-1-f46319edaf73#.gwbk3z7e6
 
 http://briantroncone.com/?p=623
-
-***Autor : Jörg Kandziora***
