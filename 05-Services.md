@@ -173,7 +173,7 @@ Wir haben nun bereits ein grundlegendes Verständnis für DI und die Anwendung v
 
 Wenn ein Service als `Provider`in einer Komponente registriert wird, erhält diese Komponente eine *neue Instanz* des Services, ein **Singleton**. Alle Kind-Komponenten dieser Komponente haben ebenfalls Zugriff auf diese Instanz und müssen deshalb keine neue Instanz erstellen. Das heißt dann, wenn ein Service im `HeroesApp` (s. untere Abbildung) registriert wird, steht eine Instanz dieses Services in der **gesamten** Applikation zur Verfügung. Wenn allerdings `HeroesListComponent` eine eigene Instanz des gleichen Services erstellt, wird die hierarchisch oberere Instanz überschrieben mit der unteren.
 
-![Komponenten-Baum-Struktur](/uploads/b2a5de840fe60019854f9904114bde02/Screen_Shot_2016-06-13_at_2.29.58_PM.png)
+![Komponenten-Baum-Struktur](https://raw.githubusercontent.com/wiki/jkonert/ng2-tutorial-de/05services/Screen_Shot_2016-06-13_at_2.29.58_PM.png)
 
 ## Beispiel für Nicht-Singleton Services
 
