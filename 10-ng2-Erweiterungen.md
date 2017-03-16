@@ -1,4 +1,6 @@
 # 10 Erweiterungen für Angular 2
+**Achtung: Dieser Tutorial-Teil basiert noch auf der RC4 von AngularJS2**. 
+Der Quellcode im Repository ist bereits 100% aktualisiert und lauffähig mit AngularJS v2.1.1 .
 
 ## Inhalt:
 * [Attribut Direktive](#attribut-direktive)
@@ -173,23 +175,3 @@ export class Tabset {
 Wir haben jetzt mit ```this.tabs``` eine Referenz auf die alle Tab-Children. <b>Wichtig: </b> auf diese Referenz sollte erst im LifeCycle Hook AfterContentInit zugegriffen werden, da vorher nicht garantiert werden kann, dass auch wirkluche alle Childs bereits initialisiert wurden. In unserem weil setzen wir aus der Liste das erste Element auf active.
 
 <b>Achtung: Queries gelten in der aktuellen Ng2 Version als depricated!</b> 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

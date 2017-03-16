@@ -1,4 +1,8 @@
 # 06 HTTP, JSON, AJAX in Angular2
+**ACHTUNG: Dieser Tutorial-Teil ist leider noch Stand RC-4 von AngularJS2**.
+Verwenden Sie ggf. die [englischsprachige Version](https://angular.io/docs/ts/latest/tutorial/toh-pt6.html).
+
+Der Quellcode im Repository ist bereits 100% aktualisiert und lauffähig mit AngularJS v2.1.1 .
 
 ## Inhalt:
 - [Angular2-HTTP](#angular2-http)
@@ -117,18 +121,10 @@ getHeroes (): Observable<Hero[]> {
 
 
 
-
-
 ## hilfreiche Links
-
-https://angular.io/docs/ts/latest/tutorial/toh-pt6.html
-
-https://angular.io/docs/ts/latest/guide/server-communication.html#!#in-mem-web-api
-
-https://angular.io/docs/ts/latest/api/http/index/HTTP_PROVIDERS-let.html
-
-https://auth0.com/blog/2015/10/15/angular-2-series-part-3-using-http/
-
-https://medium.com/google-developer-experts/angular-2-introduction-to-new-http-module-1278499db2a0#.2e6wge3rq
-
-https://egghead.io/courses/angular-2-fundamentals
+* https://angular.io/docs/ts/latest/tutorial/toh-pt6.html
+* https://angular.io/docs/ts/latest/guide/server-communication.html#!#in-mem-web-api
+* https://angular.io/docs/ts/latest/api/http/index/HTTP_PROVIDERS-let.html
+* https://auth0.com/blog/2015/10/15/angular-2-series-part-3-using-http/
+* https://medium.com/google-developer-experts/angular-2-introduction-to-new-http-module-1278499db2a0#.2e6wge3rq
+* https://egghead.io/courses/angular-2-fundamentals

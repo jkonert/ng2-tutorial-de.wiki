@@ -1,16 +1,26 @@
 # 01 Typescript
 
 ## Inhalt:
+- [Ziel dieser Seite](#ziel)
 - [Was ist TypeScript?](#was-ist-typescript)
 - [Typings/Typsystem](#typingstypsystem)
 - [Typ "Any"](#typ-any)
 - [TypeScript Transpiler](#typescript-transpiler)
 - [Interfaces](#interfaces)
 - [AngularJS Komponenten](#angularjs-komponenten)
+- [Zusammenfassung](#zusammenfassung)
 - [hilfreiche Links](#hilfreiche-links)
 
+## Ziel
+Am Ende dieser Einführung sollen Sie in der Lage sein, die TypeScript Grundlagen genug zu beherrschen, um mit AngularJS 2 zu starten. 
+Insbesondere:
+* Typsystem verstehen
+* Typescript-Transpiler steuern
+* Interfaces gestalten
+* AngularJS Komponenten anlegen
+
 ## Was ist TypeScript?
-TypeScript ist eine von Microsoft entwickelte Programmiersprache, die man als SuperSet von JavaScript bezeichnen kann. Da sie die Features von ECMA Script 5 und ECMA Script 6 vereint und diese erweitert. Dadraus folgt, dass jedes gültige JavaScript Programm auch ein syntaktisch gültiges TypeScript Programm ist. 
+TypeScript ist eine von Microsoft entwickelte Programmiersprache, die man als Superset von JavaScript bezeichnen kann. Da sie die Features von ECMA Script 5 und ECMA Script 6 vereint und diese erweitert. Daraus folgt, dass jedes gültige JavaScript Programm auch ein syntaktisch gültiges TypeScript Programm ist. 
 TypeScript Dokumente werden um sie auszuführen in JavaScript kompiliert, so kann man TypeScript in jedem Browser und auch mit gängigen JavaScript Bibliotheken, wie node.js und jQuery, benutzen. 
 
 ***Besondere Features von TypeScript sind:***
@@ -45,7 +55,7 @@ let list : number[] = [1,2,3];
 Beim Kompilieren wird ein Error geworfen, wenn einer Variable vom Typ 'String' eine Variabel vom Typ 'Number' zugewiesen wird.
 ```javascript
 let x : number = 4;
-let y : string = number; //ERROR!
+let y : string = x; //ERROR!
 ```
 **Beispiel automatische Typumwandlung in JavaScript**
 
@@ -75,27 +85,20 @@ Um TypeScript überall nutzen zu können müssen die .ts Dateien in .js Dateien 
 ```javascript
 {
   "compilerOptions" : {
-    "target" : "es5",
-    "module" : "system",
+    "target" : "es5",  
+    "module" : "system",                // systemjs Modul-System (AMD kompatibel), läd automatisch weitere JS im Browser nach
     "moduleResolution" : "node",
     "sourceMap" : true,
     "emitDecoratorMetaData" : true,
     "experimentalDecorator" : true,
     "removeComments" : false,
-    "noImplicitAny" : false
+    "noImplicitAny" : false    
   }, 
-  "exclude" :[
-    "node_modules",
-    "typings/main",
-    "typings/main.d.ts"
-  ]
-}
+  }
 ```
-**"target"**: Gibt an ob nach ECMA Script 5 oder ECMA Script 6 kompiliert werden soll. 
+**"target"**: Gibt an ob nach ECMA Script 5 oder ECMA Script 6 kompiliert werden soll.  ECMAScript5 wird empfohlen, das verstehen die meisten Browser (ES6 ist noch nicht zu empfehlen)
 
 **"noImplicitAny"**: Wenn false, werden alle nicht Typisierten Variablen auf den Typ "Any" gesetzt. Wenn true, wird bei jeder nicht Typisierten Variablen ein Error geworfen.
-
-**"exclude"**: Gibt an welche Dateien nicht kompiliert werden sollen. Alternativ können mit dem Stichwort "files" die Dateien angegeben werden, die kompiliert werden sollen.
 
 siehe auch: https://basarat.gitbooks.io/typescript/content/docs/project/tsconfig.html
 
@@ -117,50 +120,14 @@ createButton({ text : "Submit", size : {width : 2, height : 1}, color: "red" });
 
 siehe auch: https://www.typescriptlang.org/docs/handbook/interfaces.html
 
-## AngularJS Komponenten
-Anstatt ganze Listen von JavaScript Scripts einzubinden, muss durch TypeScript nur noch eine Datei importiert werden und ein Build-Prozess stattfinden. (Commit 142238b0 )
-
-1. In der index.html wird ein HTML-Element eingefügt, an dieser Stelle wird die Anwendung generiert:
-```
-<my-app>Loading...</my-app>
-```
-2. Import „Component“-Annotation & Bootstrap-Methode im TypeScript:
-```
-import {Component} from 'angular2/core';
-import {bootstrap} from 'angular2/platform/browser';
-```
-3. Komponente anlegen, damit kann einfach ein mehrzeiliges HTML-Template in JavaScript angelegt werden, der Selektor gibt an wo in der index.html die Komponente angewendet werden soll:
-```
-@Component({
-    selector : 'my-app',
-    template : '<h1> {{name}} First Angular 2 App</h1>
-})
-```
-4. Export der Komponente mit Konstruktor:
-```
-```
-
-```
-export class AppComponent{
-name : string;
-
-constructor(){
-this.name = "Paulis'";
-}
-```
-Dann Initialisierung der Komponente durch die Bootstrap-Methode:
-```
-bootstrap(AppComponent);
-```
+## Zusammenfassung
+TypeScript ist ein Superset von JavaScript. Sie können also _normales_ JavaScript ebenfalls in einer TypeScript-Datei mit einmischen und problemlos zwischen JS Objekte und TS Objekten Daten austauschen usw. Nach der Transpilierung von .ts nach .js sind kleine Interfaces oder Typen mehr übrig. Diese dienen nur während der Programmierung und Transpilierung für (statische) Prüfungen. Browser-Updates sind daher nicht nötig. Diese interpretieren ECMAScript5 oder 6 Code (je nach Einstellungen in Ihrer typings.json Datei, mit welcher Sie das Verhalten des Transpilers steuern können).
 
 ## hilfreiche Links
+* https://www.youtube.com/watch?v=qRD7bkK7m10&nohtml5=False
+* http://www.typescriptlang.org/docs/tutorial.html
+* http://www.typescriptlang.org/docs/handbook/basic-types.html
+* https://angularjs.de/artikel/angular2-tutorial-deutsch
+* https://angular.io/docs/ts/latest/guide/typescript-configuration.html
 
-https://www.youtube.com/watch?v=qRD7bkK7m10&nohtml5=False
-
-http://www.typescriptlang.org/docs/tutorial.html
-
-http://www.typescriptlang.org/docs/handbook/basic-types.html
-
-https://angularjs.de/artikel/angular2-tutorial-deutsch
-
-https://angular.io/docs/ts/latest/guide/typescript-configuration.html
+*Credits*: größtenteils basierend auf TypeScript Intro des ng2-tutorials für RC-4 (Commit 7643c3e). Aktualisiert um Änderungen in TypeScript 2.0

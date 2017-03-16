@@ -1,272 +1,170 @@
-#Routing - Routing in Angular 2#
-Anmerkungen: anders als unser Vortrag basiert dieser Wiki-Eintrag nicht
-auf dem RC1 Router von Angular 2, sondern auf dem Router "3.0.0-beta.1".
+# Routing - Routing in Angular 2
 
-Wir haben basierend auf unserem ursprünglichen Branch einen neuen Branch angelegt und unsere Tour of Heroes mit
-dem neuen Router realisiert: [f954d07](https://github.com/jkonert/ng2-tutorial-de/commit/f954d07839e71501745b1e60df5f7faa0ea942c3)  
-Die Versionsnummer "3.0.0-beta.1" lässt darauf schließen, dass zumindest grundlegendes (hoffentlich)
-nicht mehr geändert wird.
+## Ausgangslage
+Sie kennen sich bereits mit Bindings, Modularisierung und Direktiven aus und haben Erfahrungen mit Styling und Pipes
 
-## Inhalt:##
-- [Was ist Routing?](#was-ist-routing?)
-- [Vorbereitungen](#vorbereitungen)
-- [Routes/RouterConfig](#routes-routerconfig)
-- [Router](#router)
-- [ActivatedRoute-Params](#activatedroute-params)
-- [Anhang](#anhang)
+## Ziel
+Am Ende dieses Kapitel sind Sie in der Lage Ihre Komponenten so zu Editieren, dass Sie den Angular Router verwenden können. Darüber hinaus wissen Sie, wie Sie Routen (mit oder ohne Parameter) benutzen und mit Hilfe der BrowserHistory zu navigieren.
 
 
+## Inhalt
 
-## Was ist Routing?##
-### Routing ist laut Wikipedia###
-- die Wegfindung von Datenpaketen in einem Netzwerk...
-- die Streckenfindung mit einem Navigationssystem...
-- einen Vorgang der Leiterplattenentflechtung...
-
-## Vorbereitungen##
-<br>
-**package.json -> dependencies**
-```javascript
-"@angular/router" : "3.0.0-beta.1"
-```
+1. [Routing in NG2](#routing-in-ng2)
+2. [Vorbereitungen](#vorbereitungen)
+3. [Routing einrichten und konfigurieren](#routing-einrichten-und-konfigurieren)
+4. [Routing Direktiven](#routing-direktiven)
+5. [Weitere Routingfunktionalitäten](#weitere-routingfunktionalitäten)
+6. [Zusätzliche Informationen](#zusätzliche-informationen-und-dokumentation)
 
 
-**index.html -> head**
-```html
-<head>
-          <base href="/">
-</head>
-```
+## Routing in NG2
 
-**index.html -> map**
-```html
-'@angular/router'  :  'node_modules/@angular/router'
-```
+Laut Wikipedia ist Routing die Wegfindung von Datenpaketen in einem Netzwerk. Innerhalb einer NG2-Anwendung bildet Routing die Basis jeder Single Page Anwendung, da man anhand von Routen den aktuellen Status der Seite ablesen kann und bestimmt wird, welche App-Komponenten angezeigt werden. Das Routing dient daher zur Wegfindung innerhalb der Angular-App
 
-**index.html -> packages**
-```html
-'@angular/router'  :  {main: 'index.js'}
-```
-
-zugehöriger commit: bd6a950
-## Routes-RouterConfig##
-<br>
-**heroes.routes.ts**
-```javascript
-import { RouterConfig }          from '@angular/router';
-import { HeroesComponent }                  from './heroes.component';
-import { HeroDetailComponent }              from "./hero-detail.component";
-import { NewHeroDetailComponent }           from "./new-hero-detail.component";
+### Bestandteile des Routing-Moduls
+* Metadaten zur Konfiguration des Routers
+* RouterLink-Direktive
+* RouterOutlets- Direktive
+* Diverse Services
 
 
-export const HeroesRoutes: RouterConfig = [
-    {path: 'heroes',   component: HeroesComponent},
-    {path: 'hero/:id', component: HeroDetailComponent},
-    {path: 'newHero',  component: NewHeroDetailComponent}
-];
-```
-In dieser Datei definiert man die paths/routes und welche Component über diese
-erreicht wird. Man tut dies in dem man eine const, vom Typ RouterConfig erstellt, welche man anschließend exportiert.
+## Vorbereitungen
+1. **Wichtig! `<base href='/base/path'>` - Tag in der Head Bereich der index.html überprüfen!**
+2. Modularisierung überprüfen, so dass jede Komponente, die vom Routing betroffen ist einzeln vorhanden ist und nicht zusammengefasst in einer Komponente steht.
+3. `"@angular/router": "~3.1.1"` in die Dependencies der App eintragen
+4. Die Datei **app-routing.module.ts** erstellen, welche die Konfiguration des App-Routers enthalten wird
 
-<br>
 
-**heroes.routes.ts**
-```javascript
-import { provideRouter, RouterConfig } from '@angular/router';
-import {HeroesRoutes} from "./heroes.routes";
+## Routing einrichten und konfigurieren
 
-export const routes: RouterConfig = [
-    ...HeroesRoutes
+Damit Routing flexibel eingesetzt werden kann, empfielt sich ein Routing Modul zu erstellen, welches die Routen der Anwendung und deren Konfigurationen in einer Konstante enthält und sich selbst exportiert.
+**app-routing.module.ts**
+```typescript
+import {NgModule} from "@angular/core";
+import {RouterModule, Routes} from "@angular/router";
+import {DashboardComponent} from "./dashboard/dashboard.component";
+import {HeroesComponent} from "./heroes/heroes.component";
+import {HeroDetailComponent} from "./hero/hero-detail.component";
+
+const routes: Routes = [
+    {path: '', redirectTo: '/dashboard', pathMatch: 'full'},
+    {path: 'dashboard', component: DashboardComponent},
+    {path: 'detail/:id', component: HeroDetailComponent},
+    {path: 'heroes', component: HeroesComponent},
+    {path: '**', redirectTo: '/dashboard'}
 ];
 
-export const APP_ROUTER_PROVIDERS = [
-    provideRouter(routes)
-];
+@NgModule({
+    imports: [RouterModule.forRoot(routes)],
+    exports: [RouterModule]
+})
+export class AppRoutingModule {
+}
 ```
-In der Datei app.routes.ts man expandiert man die const HeroesRoutes, mittels des ES6 Spread-Operatos
-siehe auch: https://developer.mozilla.org/de/docs/Web/JavaScript/Reference/Operators/Spread_operator
+Das `routes`-Array beschreibt, wie durch die App navigiert wird. Gibt man dieses der Router.forRoot Methode in den Imports des Moduls, so wird der Router automatisch konfiguriert. Dabei mapt  jede Route eine URL zu einer Komponente. 
 
-In unserem Fall macht es vielleicht keinen Sinn die HeroesRoutes nicht direkt in der app.routes.ts zu definieren,
-weil wir derzeit keine anderen routes haben, aber man sollte immer die größtmögliche lose Kopplung anstreben.
-Weiteres hierzu im Anhang.
-
-zugehöriger Commit: c486ca0
+Der Parameter :id in der dritten URL ist ein Token für einen Routenparameter. Bei `/hero/42`,  ist die "42" der Id-Parameter. Die dazugehörige HeroDetailComponent wird diesen Parameter benutzen um die Details des Heroes mit der Id 42 anzuzeigen.
 
 
+## Routing Direktiven
 
-<br>
+Die `RouterLink-`, `RouterLinkActive-` und `RouterOutlet`-Direktiven werden vom Angular RouterModule-Package bereitgestellt und werden direkt im Template eingebunden.
 
-**main.ts**
-```javascript
-bootstrap(AppComponent, [HTTP_PROVIDERS,APP_ROUTER_PROVIDERS]);
-```
-Da die APP_ROUTER_PROVIDERS auch ein Service ist, lässt man sie gleich zum Start der App bootstrapen.
+### Router Outlet
+Bei einem Aufruf der Route `/heroes` mit der oben definierten Konfiguration, erkennt der Router, dass die HerosComponent angefragt wurde und platziert diese innerhalb des Router-Outlets, welches in der Hostkomponente enthalten ist.
 
-<br>
-
-**Template der Main-Component**
-```javascript
-<h1 class="title">Component Router (New)</h1>
-   		<nav>
-     			<a [routerLink]="['/heroes']">Heroes</a>
-   		</nav>
+**app.component.html**
+```html
 <router-outlet></router-outlet>
 ```
-In dem Template der Main-Komponente bindet man das Router-Outlet ein.
-An diese Stelle im Template werden dann die über Routes aufgerufenen Seiten geladen.
 
-Es ist so, dass das router-outlet das Standard Router-Outlet ist.
-Man kann sich auch ein Custom-Router-Outlet erstellen.
-Beispiel: https://github.com/hasanhameed07/angular2-dashboard-starter/blob/master/src/app/shared/directives/custom-router-outlet.ts
-Dieses bindet man dann mit dem zuvor definierten Selector in ein Template ein.
-Für das Beispiel oben wäre das: 
+Wenn noch ein zusätzlicher Outlet benötigt wird, bietet das Routung Module die Möglichkeit weitere Outlets einzubinden und diese anhand eines `name`-Attributs zu identifizieren.
+
+**Bsp.**
+```typescript
+const routes = [{path: '/mycomponent', component: MyComponent, outlet: 'my-component'}];
+```
 ```html
-<custom-router-outlet></custom-router-outlet>
+<router-outlet name="mycomponent"></router-outlet>
 ```
 
-## Router##
+### RouterLink-Direktive
 
-Nun stellt sich die Frage, wie nutze ich den Router in meiner Applikation?
+Die RouterLink-Direktive wird als Attribut von `a`-Attributen verwendet und dient dazu über Verlinkungen innerhalb der App zu navigieren. Dies kann mit oder ohne zusätzliche Parameter erfolgen.
 
-**heroes.component.ts (Auszug)**
-```javascript
-import { Router } from '@angular/router';
-constructor(
-   ...,
-   private router: Router) {}
+**app.component.html**
+```typescript
+<a [routerLink]="['/endpointWithParams', { foo: 'foo' }]">Crisis Center</a>
+```
 
-onSelect(hero: Hero) {
-   this.router.navigate( ['/hero', hero.id] );
+### RouterLinkActive-Direktive
+
+Die RouterLinkActive Direktive setzt eine CSS-Klasse für aktive RouterLinks, basierend auf dem aktuellen Status des Routers. Das passiert dabei in allen Kind Elementen des Routing-Baumes, sodass sowohl der Eltern- als auch der Kindknoten die Klasse gesetzt bekommen. Um dieses verhalten zu unterbinden, setzt man einfach [routerLinkActiveOptions] mit dem Parameter `{ exact: true }`. Dies bewirkt, dass die CSS-Klasse nur gesetzt wird, wenn die URL zu vollständig matched.
+
+**app.component.html**
+```typescript
+<a routerLink="/crisis-center" routerLinkActive="active">Crisis Center</a>
+```
+
+
+## Weitere Routingfunktionalitäten
+
+### ActivatedRoute
+
+Das ActivatedRoute-Modul stellt einer Komponente spezielle Routenparameter, statische Informationen, Query-Parameter und weitere Informationen bereit. Es wird häufig benutzt um die angeforderten Resourcen anhand der Route identifizieren. Der Service muss im Konstruktor der Komponente injected werden, damit er verwendet werden  kann.
+
+**hero-detail.component.ts**
+```typescript
+constructor(private heroService: HeroService,
+                private route: ActivatedRoute) {
+}
+
+ngOnInit(): void {
+        this.route.params
+            .switchMap((params: Params) => this.heroService.getHero(+params['id']))
+            .subscribe(hero => this.hero = hero);
+    }
+```
+
+In diesem Code-Bespiel wird die Id des angefragten Heros mit Hilfe der route.params extrahiert und der Service mit dieser aufgerufen.
+
+### Router-Modul
+Das Router-Modul ist ein eigenständiges Moodul, welches Services und Direktiven zum Navigieren innerhalb der Applikation bereit stellt. Es muss im Konstruktor der Komponente injected werden, damit man es verwenden kann. Dabei stellt es eine ganze Reihe von Funktionalitäten bereit. Die wichtigste Funktionalität ist das weiterleiten auf andere Komponenten.
+
+**dashboard.component.ts
+```typescript
+
+constructor(private heroService: HeroService, 
+	           private router: Router) {
+}
+
+gotoDetail(): void {
+        this.router.navigate(['/detail', this.selectedHero.id]);
 }
 ```
-zugehöriger Commit: 3ad865c
 
-Man ruft im Rumpf der Funktion onSelect(...), die Funktion navigate des Routers, welchen man zuvor im Konstruktor injiziert auf.
-Diese Methode erwartet eine Route in Form eines Strings, welche man dynamisch hält in dem die id des Heroes verwendet,
-welche man zunächst als Parameter der Funktion onSelect übergeben hat. Das Ergebnis ist, dass, wenn der Nutzer auf einen Hero klickt,
-die Hero-Detail-Seite (HeroDetailComponent) geladen wird.
+### Location-Service
 
-Wie verhält es sich aber nun, wenn ein Nutzer unserer App/Seite sich eine Heroe-Detail-Seite gebookmarked hat und
-diese später aufruft?
-Beispielsweise: /hero/42
-Da es in diesem Fall nicht so ist, dass man die id des Heroes zur Laufzeit aus einem Heroe-Objekt auslesen kann,
-muss man anders vorgehen.
+Der Location Service wird benutzt um vom Inneren einer Komponente mit der Browser Historie zu interagieren und Beispielsweise in der History zurück zu gehen.
 
-<br>
+**hero-detail.component.ts**
+```typescript
+constructor(private location: Location) {}
 
-**heroes.routes.ts (Auszug)**
-```javascript
-{path: 'hero/:id', component: HeroDetailComponent},
-```
-Beim Auruf von /hero/42 soll die Hero-Detail-Seite (HeroDetailComponent) des Heroes mit der id 42 geladen werden.
-Angular 2 bietet für diesen UseCase die Klasse ActivatedRoute aus dem Package angular/router an.
-
-## ActivatedRoute-Params##
-
-<br>
-
-**hero-detail-component.ts(Auszug)**
-```javascript
-import {Router, ActivatedRoute} from '@angular/router';
-...
-constructor(private router:Router,private route: ActivatedRoute,private heroService:HeroService) {};
-...
-ngOnInit() {
-
-       this.sub = this.route.params.subscribe(params => {
-           let id = +params['id'];
-           this.heroService.getHero(id).then(hero => this.hero = hero)
-       });
-};
-...
-```
-zugehöriger Commit: 6275c6f
-
-Das Objekt route des Typs ActivatedRoute stellt ein Observable zur Verfügung,
-auf welches man mit .params Zugriff hat.
-Man "subcribed" dieses Observable und liest mittels +params['id']
-diese id aus und ruft mit ihr als Parameter auf dem heroService die Funktion getHero auf,
-welche einem den gewünschten Hero zur Verfügung stellt. Das + vor params[...] sorgt dafür, dass der String in eine Number
-umgewandelt wird.
-
-## Anhang##
-
-Ich hatte euch ja bereits ein paar Beispiele genannt, welche man mit Routes realisieren kann.
-(navigateToYoungestHero(),navigateToRandomHero())
-Nun noch ein paar weitere Beispiele welche man realisieren könnte:
-Unsere Helden besitzen Waffen, deren Name im Attribut favoriteWeapon gespeichert wird.
-
-Nehmen wir nun mal an die Helden wollen sich untereinander anhand ihrer Waffenstärke vergleichen.
-Da man eine Metrik braucht, um etwas vergleichen zu können definiere ich einfach mal die Metrik Power,
-wobei die Power natürlich proportional zur Mächtigkeit der Waffe ist.
-
-Modellieren wir für die Waffen eine eigene Klasse:
-
-
-**weapon.ts (Gedankenbeispiel)**
-```javascript
-export class Weapon{
-
-  private id:number;
-  private name:string;
-  private power:number;
-  ...
+goBack(): void {    
+this.location.back();
 }
 ```
-Nun ändern wir den Typ des Attributs favoriteWeapon, der Klasse Hero, von string in Weapon.
-In diesem Szenario ist es nun so, dass wir eine weitere Klasse haben, welche auch auf Seiten dargestellt werden sollen.
 
-Ihr erinnert euch vielleicht, dass ich im Teil "Routes" erwähnt habe, dass es in unserem eigentlichen Szenario nicht so viel Sinn macht,
-die HeroesRoutes in eine eigene Datei auszulagern, weil es ja bis dato die einzigen Routes waren, die wir benötigten.
-
-Nun ist es aber so, dass wir auch neue Components erstellt haben, welche wir über routes erreichbar machen wollen.
-- [WeaponsComponent - Übersicht aller Waffen bzw. bestimmter Waffe]
-- [WeaponDetailComponent - Detailseite zu einer spezifischen Waffe]
-- [NewWeaponDetailComponent - Detailseite zur Erstellung einer neuen Waffe]
-
-Die Routes zu diesen Components definieren wir in einer eigenen Datei, WeaponsRoute.ts, welche wir analog zur HeroesRoutes.ts erstellen:
-
-**heroes.routes.ts (Gedankenbeispiel)**
-```javascript
-...
-export const HeroesRoutes: RouterConfig = [
-    {path: 'weapons',   component: WeaponsComponent},
-    {path: 'weapon/:id', component: WeaponDetailComponent},
-    {path: 'newWeapon',  component: NewWeaponDetailComponent}
-];
-...
+**hero-detail.component.html**
+```typescript
+<button (click)="goBack()">Back</button>
 ```
 
+## Zusätzliche Informationen und Dokumentation
+* Weitere Methoden des Router Modules [->klick](https://angular.io/docs/ts/latest/api/router/index/Router-class.html)
+* Weitere Methoden des Location Services [->klick](https://angular.io/docs/ts/latest/api/common/index/Location-class.html)
+* Routing im englischen Angular2 Tutorial [->klick](https://angular.io/docs/ts/latest/guide/router.html)
+* VideoToBrain Tutorial zu Angular2 (evtl. kostenpflichtig) [->klick](https://www.video2brain.com/de/tutorial/routing-vorbereiten)
 
-**app.routes.ts (Gedankenbeispiel)**
-```javascript
-...
-export const routes: RouterConfig = [
-    ...HeroesRoutes,...WeaponsRoutes
-];
-...
-```
-Diese Datei wird auch in der app.routes.ts expandiert.
-Nun macht es absolut Sinn, dass wir nicht alle Routes in der app.routes.ts definieren, sondern strikt zwischen Weapon Routes und Hero Routes trennen.
 
-Da wir eine Metrik für die Waffenstärke eingeführt habe, können wir Waffen untereinander anhand der Stärke vergleichen.
-Das gibt uns die Möglichkeit weitere Logik in unsere Applikation einzubauen und diese über Routes erreichbar machen.
-
-mögliche Logik bzw. Routes
-
-**Heroes.Routes.ts (Gedankenbeispiel)**
-```javascript
-...
-{path: 'heroes',   component: HeroesComponent},
-{path: 'hero/:id', component: HeroDetailComponent},
-{path: 'newHero',  component: NewHeroDetailComponent},
-{path: 'hero/:id/weapon', component: WeaponDetailComponent},
-{path: 'hero/:id/heroesWithBetterWeapons', component: HeroesComponent},
-{path: 'heroes/heroWithMostPowerfulWeapon',   component: HeroDetailComponent},
-...
-```
-Es ist sinnvoll die Routes sinnvoll zu wählen. Man spricht auch von "sprechenden URLs".
-
-Das praktische ist, dass wir bereits erstellte Components wieder verwenden können.
-Wir müssen die geladene/n Waffe/n anhand der Route einschränken. Die Info auf welcher Route wir uns befinden und welche Waffe/n somit
-geladen werden soll/en können wir mittels der ActivatedRoute auslesen. Siehe: ActivatedRoute bzw. params
