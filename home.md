@@ -31,8 +31,9 @@ Reference: Bild von der offiziellen Seite http://angular.io
 ---
 ## Fehler gefunden?
 
-Egänzen Sie gerne selbst direkt die Wiki-Seiten oder schreibe Sie eine Nachricht.  
+Ergänzen Sie gerne selbst direkt die Wiki-Seiten oder schreibe Sie eine Nachricht.  
 (Der Code und die Beispiele basieren auf ng-2.1.1).
+
 ---
 ### Credits
 
