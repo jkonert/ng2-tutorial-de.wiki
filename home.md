@@ -6,7 +6,7 @@ Das [englischsprachige Tour-of-Heroes Tutorial](https://angular.io/docs/ts/lates
 ### Viel Erfolg mit AnguarJS2 !
 
 ![ng2 logo](https://raw.githubusercontent.com/wiki/jkonert/ng2-tutorial-de/ng2.png)  
-Reference: Bild von der offiziellen Seite http://angular.io
+Reference: Bild von der offiziellen Seite http://angular.io 
 
 # Inhalt
 ## Einführung und Setup
@@ -28,6 +28,8 @@ Reference: Bild von der offiziellen Seite http://angular.io
 8. [Routing in Angular 2](08-Routing)  - von Johannes Knauft
 9. [Formulare und Validierung](09-Formulare-und-Validierung) - von Jonas Janczyk und einem weiteren Studierenden
 10. [Angular Erweitern mit Attributdirektiven](10-ng2-Erweiterungen) -  *nicht aktualisiert. Stand RC-4*
+![Tour of Heroes Ziel](https://raw.githubusercontent.com/wiki/jkonert/ng2-tutorial-de/tour-of-heroes-goal.png)  
+Bild: Ziel des Tutorials: Tour of Heroes mit AJAX, Suche, Filter und Inline-Editierung
 ---
 ## Fehler gefunden?
 
