@@ -15,7 +15,7 @@ Sie kennen bereits die Struktur-Direktive von Angular2 (z.B. ngIf) und können m
 ### Ziel
 Am Ende dieses Kapitel sind Sie in der Lage, Ihre Applikation in mehrere verknüpfte Module zu zerlegen.
 Dazu gehören bspw. die Erstellung von HTML-Template-Dateien, Methoden-Auslagerung in Direktive und Child-Parent-Componenten.
-![Ziel](https://cgmgit.beuth-hochschule.de/ng2-wf/ng2-tutorial-de/wikis/04Modularisierung/Ziel.png)
+![Ziel](https://raw.githubusercontent.com/wiki/jkonert/ng2-tutorial-de/04Modularisierung/Ziel.png)
 
 ### Begriffsbestimmung
 In Folgenden sind die Wörter "Komponente" und die englische Übersetzung "Component" unterschiedlich zu verstehen. Die "Komponente" wird im Rahmen dieses Wikis als [Teil einer Software](https://de.wikipedia.org/wiki/Komponente_(Software)) verstanden, wohingegen mit "Component" die [Angular2 spezifische Auslegung](https://docs.angularjs.org/guide/component) gemeint ist.
@@ -34,13 +34,13 @@ Dabei gibt es im Grundsatz zwei verschiedene Ansätze nach denen modularisiert w
 1. Modularisierung nach Type
 2. Modularisierung nach Feature
 
-![Modularisierung](https://cgmgit.beuth-hochschule.de/ng2-wf/ng2-tutorial-de/wikis/04Modularisierung/Modularisierung1.png)
+![Modularisierung](https://raw.githubusercontent.com/wiki/jkonert/ng2-tutorial-de/04Modularisierung/Modularisierung1.png)
 
 Bei der Modularisierung nach Type wird die Applikation nach dem verschiedenen Typen der Anwendung gegliedert.
 Ähnlich dem MVC-Pattern kann ein Angular-Projekt in Controller, Services, Views, etc. gegliedert werden.
 Angular empfiehlt jedoch die [**Gliederung nach Feature**](https://angular.io/styleguide#!#04-07).
 
-![Modularisierung](https://cgmgit.beuth-hochschule.de/ng2-wf/ng2-tutorial-de/wikis/04Modularisierung/Modularisierung2.png)
+![Modularisierung](https://raw.githubusercontent.com/wiki/jkonert/ng2-tutorial-de/04Modularisierung/Modularisierung2.png)
 
 
 ## 2. Erstellung von Components
@@ -92,10 +92,10 @@ export class AppModule { }
 ## 3. Kommunikation von Components
 Die Struktur von Components folgt dem Parent-Child-Muster, d.h. es gibt immer ein übergeordnete Component (Parent), welches wieder viele untergeordnete Components (Childs) haben kann. Dies lässt sich an folgender Abblidung verdeutlichen:
 
-![ParentChild](https://cgmgit.beuth-hochschule.de/ng2-wf/ng2-tutorial-de/wikis/04Modularisierung/ParentChild.png)
+![ParentChild](https://raw.githubusercontent.com/wiki/jkonert/ng2-tutorial-de/04Modularisierung/ParentChild.png)
 
 Um nun vom Parent zu Child zu kommunizieren wird der sog. "Input" verwenden, d.h. es wird etwas von dem Parent in das Child hineingegeben. Soll die Kommunikation von Child zu Parent erfolgen, müssen die Daten aus dem Child heraus ("Output") geholt werden.
-![ParentChild](https://cgmgit.beuth-hochschule.de/ng2-wf/ng2-tutorial-de/wikis/04Modularisierung/ParentChild_Kom.png)
+![ParentChild](https://raw.githubusercontent.com/wiki/jkonert/ng2-tutorial-de/04Modularisierung/ParentChild_Kom.png)
 
 ### 3.1. Parent>Child Kommunikation (Input)
 

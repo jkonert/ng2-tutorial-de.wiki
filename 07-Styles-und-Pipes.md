@@ -74,7 +74,7 @@ export class LowerUpperPipeComponent {
 ```
 
 **Ausgabe:**
-![Ausgabe der Pipe](https://cgmgit.beuth-hochschule.de/ng2-wf/ng2-tutorial-de/wikis/07stylespipes/01-output-lowerupper-pipe.png)
+![Ausgabe der Pipe](https://raw.githubusercontent.com/wiki/jkonert/ng2-tutorial-de/07stylespipes/01-output-lowerupper-pipe.png)
 ---
 
 ## Unterschiede zwischen Angular 1.x und Angular 2
@@ -354,18 +354,18 @@ Nötige Schritte zur Erstellung einer eigenen Pipe
 3.  Einfügen von `@Pipe`
 4.  Pipe-Namen, welches beim Aufruf benutzt wird, bei `name` festlegen 
 5.  pure Paramter setzen (siehe pure impure pipes)
-![Eigene Pipe definieren](https://cgmgit.beuth-hochschule.de/ng2-wf/ng2-tutorial-de/wikis/07stylespipes/02-own-pipe-annotated-code.png)
+![Eigene Pipe definieren](https://raw.githubusercontent.com/wiki/jkonert/ng2-tutorial-de/07stylespipes/02-own-pipe-annotated-code.png)
 
 6.   Erstellung einer Klasse (hier `EmptyPipe`) und die Implementierung von `PipeTransform`
 7.   Nutzung der transform Methode um Pipe Funktionalität zu definieren
 8.   Pipe input, output und zustätzliche Pipe Parameter festlegen
 9.   Einen return Wert am Ende zurückgeben
 10. Klasse mit `export `nach außen verfügbar machen
-![Eigene Pipe definieren 2](https://cgmgit.beuth-hochschule.de/ng2-wf/ng2-tutorial-de/wikis/07stylespipes/03-own-pipe-annotated-code.png)
+![Eigene Pipe definieren 2](https://raw.githubusercontent.com/wiki/jkonert/ng2-tutorial-de/07stylespipes/03-own-pipe-annotated-code.png)
 
 11. Die erstellte Pipe in ein Modul importieren
 12. Pipe in die `declarations` einfügen
-![Eigene Pipe nutzen](https://cgmgit.beuth-hochschule.de/ng2-wf/ng2-tutorial-de/wikis/07stylespipes/04-pipe-import-usage.png)
+![Eigene Pipe nutzen](https://raw.githubusercontent.com/wiki/jkonert/ng2-tutorial-de/07stylespipes/04-pipe-import-usage.png)
 
 #### hero-age Pipe
 

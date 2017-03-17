@@ -18,7 +18,7 @@
 
 # Services
 Services sind Klassen, die einen bestimmten Dienst anbieten. Normalerweise besteht dieser Dienst im Liefern und speichern von bestimmten Daten (sogenannten Model-Instanzen). Das simple Grundprinzip ist in der Abbildung dargestellt.
-![Komponenten-Service-Kommunikation](https://cgmgit.beuth-hochschule.de/ng2-wf/ng2-tutorial-de/wikis/05services/service-concept.png)
+![Komponenten-Service-Kommunikation](https://raw.githubusercontent.com/wiki/jkonert/ng2-tutorial-de/05services/service-concept.png)
 Über Services können Komponenten leicht miteinander Daten austauschen ohne sich direkt selbst gegenseitig zu kennen. Services werden üblicherweise mehrfach in der Anwendung verwendet. 
 
 In TypeScript schreiben wir uns einen simplen Service, der die Heroe-Daten aus dem fest hinterlegten Array in der Datei ./heroes-mockdata zurückliefert. Jetzt können Komponenten den Service nutzen, statt direkt das Array zu importieren. So kann später ausgetauscht werden, woher die Hero-Daten tatsächlich kommen. Nur der Service muss dazu später angepasst werden. `hero.service.ts`:
@@ -132,10 +132,10 @@ Jetzt findet der Injektor von AngularJS den passenden Provider bereits direkt in
 > Dieses Konzept wird relevant, wenn Sie einen eigenen Undo/Redo-Service beispielsweise für Komponenten möchten, die mehrfach in Ihrem DOM vorkommen. Das nutzen wir jetzt gleich die Editierung einzelner Einträge in der HeroList
 
 ### Beispiel: Provider auf Komponenten-Ebene
-![Hero Editor in der Liste](https://cgmgit.beuth-hochschule.de/ng2-wf/ng2-tutorial-de/wikis/05services/hero-editor.png)
+![Hero Editor in der Liste](https://raw.githubusercontent.com/wiki/jkonert/ng2-tutorial-de/05services/hero-editor.png)
 
 Um einen Hero in der Liste direkt editierbar zu machen, erstellen wir eine `hero.card.component.ts` die bei einem Klick auf `edit` den Namen als Eingabefeld anzeigt (das ist dann die `hero.editor.component.ts`. Da dies in der Liste mehrfach parallel auftreten kann, haben wir also viele Instanzen der `hero.editor.component.ts`. 
-![Schematischer Aufbau der Komponenten als Baum](https://cgmgit.beuth-hochschule.de/ng2-wf/ng2-tutorial-de/wikis/05services/component-tree.png)
+![Schematischer Aufbau der Komponenten als Baum](https://raw.githubusercontent.com/wiki/jkonert/ng2-tutorial-de/05services/component-tree.png)
 Jede `HeroEditorComponent` soll ihren eigenen `restore.service.ts` erhalten, um erst nach eine Klick auf `save` die Änderungen in die Hero Instanz zu speichern. Dazu muss der `RestoreService` auf Ebene der `HeroEditor`-Komponente angegeben werden, damit jede ihre eigene Instanz erhält.  
 (Code-Listing der einzelnen Dateien finden Sie im Repository mit Tag 05_Services)  
 

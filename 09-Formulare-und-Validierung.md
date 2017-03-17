@@ -13,7 +13,7 @@ Ziel dieses Kapitels ist es dir mit folgenden Themen nahezubringen:
 
 <a name="1"/>
 ## 1. Form-Elemente mittels ngModel Direktive für die Validierung anreichern
-Die ngModel Direktive kennen wir bisher für das [Two-Way Binding](https://cgmgit.beuth-hochschule.de/ng2-wf/ng2-tutorial-de/wikis/02-Binding/edit#two-way-data-binding).
+Die ngModel Direktive kennen wir bisher für das [Two-Way Binding](https://raw.githubusercontent.com/wiki/jkonert/ng2-tutorial-de/02-Binding/edit#two-way-data-binding).
 <br /> Wir können es aber auch für die Validierung eines Formulars verwenden.
 <br /> Wir zeigen nun Schritt für Schritt, was du in deinem Code anpassen musst. Beispielsweise hast du folgenden Code:
 

@@ -7,7 +7,7 @@ Das [englischsprachige Tour-of-Heroes Tutorial](https://angular.io/docs/ts/lates
 
 ### Viel Erfolg mit AnguarJS2 !
 
-![ng2 logo](ng2.png)  
+![ng2 logo](https://raw.githubusercontent.com/wiki/jkonert/ng2-tutorial-de/ng2.png)  
 Reference: Bild von der offiziellen Seite http://angular.io
 
 ## Fehler gefunden?
