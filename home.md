@@ -1,7 +1,7 @@
 # Eine Einführung in AngularJS 2  (V 2.1.1)
 ---
 **Am Besten beherrscht man ein Framework, wenn man es benutzt.**   
-Das [englischsprachige Tour-of-Heroes Tutorial](https://angular.io/docs/ts/latest/tutorial/) ist gut und wird hier als Basis verwendet und vertieft. Da es keine deutsche Tutorial-Seite gab, ensteht dieses Wiki mit passendem Code-Repository für Sie **auf Deutsch**.
+Das [englischsprachige Tour-of-Heroes Tutorial](https://angular.io/docs/ts/latest/tutorial/) ist gut und wird hier als Basis verwendet und vertieft. Da es keine deutsche Tutorial-Seite gab, ensteht dieses Wiki mit passendem Code-Repository für Sie **auf Deutsch**. Zu jedem Kapitel gibt es passende **[Tags](https://github.com/jkonert/ng2-tutorial-de/releases)** im [Repository](https://github.com/jkonert/ng2-tutorial-de) zum schnellen Auschecken es Codes.
 
 ### Viel Erfolg mit AnguarJS2 !
 
