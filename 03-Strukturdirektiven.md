@@ -24,6 +24,7 @@ export class AppComponent {
 }
 ```
 ![component](/uploads/8354194238dea4f6e333ab46a9bfa464/component.png)
+![Komponenten in HTML Inspektoransicht](https://raw.githubusercontent.com/wiki/jkonert/ng2-tutorial-de/03strukturdirektiven/component.png)
 --------------------------
 
 
@@ -78,11 +79,7 @@ Und so verwenden wir unsere Attribut-Direktive. Man beachte das Fehlen von umgeb
 <div redFont >Make Heros Super Again</div>
 ```
 
-
-----------------------------------
-
-
-
+---
 
 
 
