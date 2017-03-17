@@ -11,7 +11,7 @@ Ziel dieses Kapitels ist es dir mit folgenden Themen nahezubringen:
 3. [ngForm und ngSubmit verwenden](#3)
 4. [Eigene Validierer (Validators) schreiben können](#4)
 
-<a name="1"/>
+<a name="1"></a>
 ## Form-Elemente mittels ngModel Direktive für die Validierung anreichern
 
 Die ngModel Direktive kennen wir bisher für das [Two-Way Binding](https://raw.githubusercontent.com/wiki/jkonert/ng2-tutorial-de/02-Binding/edit#two-way-data-binding).
@@ -79,7 +79,7 @@ Wenn wir ngModel in einem Formular verwenden, haben wir die Möglichkeit zu erfa
 <br /><br /> 5. Der Wert eines Inputfeldes ist valide: **ng-valid**
 <br />6. Der Wert eines Inputfeldes ist nicht valide: **ng-invalid**
 
-<a name="2"/>
+<a name="2"></a>
 ## Fehlermeldungen mittels Template Reference Variablen (#name="ngModel") <br />und CSS-Klassen ein- und ausblenden
 
 Um die CSS Klassen nutzen zu können, werden wir eine Template Referenz Variable einbauen<br />und einen Div anlegen der nur gerendert wird, 
@@ -103,7 +103,7 @@ wenn der Wert des Inputs geändert und dadurch invalide geworden ist.
 ```
 <br />Wir haben also den Wert vom Inputfeld "name" mit dem hidden-Wert des nachfolgenden Div gebunden.
 
-<a name="3"/>
+<a name="3"></a>
 ## ngForm und ngSubmit verwenden
 
 Mittels **ngForm** können wir das gesamte Formular mit allen Inputfeldern und dessen Werte (auch dessen Validität) in einer Variablen speichern.
@@ -143,8 +143,8 @@ onSubmit(myForm: NgForm) {
 }
 ```
 
-<a name="4"/>
-## 4. Eigene Validierer (Validators) schreiben können
+<a name="4"></a>
+## Eigene Validierer (Validators) schreiben können
 
 ### Was ist ein Validator?
 
