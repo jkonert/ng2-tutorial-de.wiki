@@ -1,7 +1,5 @@
 # Eine Einführung in AngularJS 2  (V 2.1.1)
-
 ---
-
 **Am Besten beherrscht man ein Framework, wenn man es benutzt.**   
 Das [englischsprachige Tour-of-Heroes Tutorial](https://angular.io/docs/ts/latest/tutorial/) ist gut und wird hier als Basis verwendet und vertieft. Da es keine deutsche Tutorial-Seite gab, ensteht dieses Wiki mit passendem Code-Repository für Sie **auf Deutsch**.
 
@@ -9,11 +7,6 @@ Das [englischsprachige Tour-of-Heroes Tutorial](https://angular.io/docs/ts/lates
 
 ![ng2 logo](https://raw.githubusercontent.com/wiki/jkonert/ng2-tutorial-de/ng2.png)  
 Reference: Bild von der offiziellen Seite http://angular.io
-
-## Fehler gefunden?
-Egänzen Sie gerne selbst direkt die Wiki-Seiten oder schreibe Sie eine Nachricht.  
-(Der Code und die Beispiele basieren auf ng-2.1.1).
-
 
 # Inhalt
 ## Einführung und Setup
@@ -35,7 +28,10 @@ Egänzen Sie gerne selbst direkt die Wiki-Seiten oder schreibe Sie eine Nachrich
 8. [Routing in Angular 2](08-Routing)  - von Johannes Knauft
 9. [Formulare und Validierung](09-Formulare-und-Validierung) - von Jonas Janczyk und einem weiteren Studierenden
 10. [Angular Erweitern mit Attributdirektiven](10-ng2-Erweiterungen) -  *nicht aktualisiert. Stand RC-4*
-
+---
+## Fehler gefunden?
+Egänzen Sie gerne selbst direkt die Wiki-Seiten oder schreibe Sie eine Nachricht.  
+(Der Code und die Beispiele basieren auf ng-2.1.1).
 ---
 ### Credits
 
