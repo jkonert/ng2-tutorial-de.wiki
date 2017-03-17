@@ -83,7 +83,7 @@ Template Expressions sind Javascript ähnliche Expressions die einen Wert erzeug
 * Zuordnungen wie z.B. `=`, `+=` oder `-=`
 * `new`
 * Verkettungen von Ausdrücken mit `;`oder `, `
-* Inkrement oder Dekrement mit `++ oder `--`
+* Inkrement oder Dekrement mit `++` oder `--`
 
 Mehr unter: https://angular.io/docs/ts/latest/guide/template-syntax.html#!#template-expressions
 
