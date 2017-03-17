@@ -11,8 +11,9 @@ Ziel dieses Kapitels ist es dir mit folgenden Themen nahezubringen:
 3. [ngForm und ngSubmit verwenden](#3)
 4. [Eigene Validierer (Validators) schreiben können](#4)
 
-<a name="1"/>
-## 1. Form-Elemente mittels ngModel Direktive für die Validierung anreichern
+<a name="1"></a>
+## Form-Elemente mittels ngModel Direktive für die Validierung anreichern
+
 Die ngModel Direktive kennen wir bisher für das [Two-Way Binding](https://raw.githubusercontent.com/wiki/jkonert/ng2-tutorial-de/02-Binding/edit#two-way-data-binding).
 <br /> Wir können es aber auch für die Validierung eines Formulars verwenden.
 <br /> Wir zeigen nun Schritt für Schritt, was du in deinem Code anpassen musst. Beispielsweise hast du folgenden Code:
@@ -67,6 +68,7 @@ So weit so gut. Das kennen wir ja schon!
 Toll! Aber was bringt uns das nun?
 
 ### ngModel bringt uns mehr, als einfach nur Two-Way Binding
+
 Wenn wir ngModel in einem Formular verwenden, haben wir die Möglichkeit zu erfahren,
 <br /> ob ein Inputfeld von einem User berührt worden ist, ob der Wert geändert worden ist und ob der Wert valide ist.
 <br /><br /> Dafür vergibt ngModel automatisch bestimmte CSS Klassen:
@@ -77,8 +79,9 @@ Wenn wir ngModel in einem Formular verwenden, haben wir die Möglichkeit zu erfa
 <br /><br /> 5. Der Wert eines Inputfeldes ist valide: **ng-valid**
 <br />6. Der Wert eines Inputfeldes ist nicht valide: **ng-invalid**
 
-<a name="2"/>
-## 2. Fehlermeldungen mittels Template Reference Variablen (#name="ngModel") <br />und CSS-Klassen ein- und ausblenden
+<a name="2"></a>
+## Fehlermeldungen mittels Template Reference Variablen (#name="ngModel") <br />und CSS-Klassen ein- und ausblenden
+
 Um die CSS Klassen nutzen zu können, werden wir eine Template Referenz Variable einbauen<br />und einen Div anlegen der nur gerendert wird, 
 wenn der Wert des Inputs geändert und dadurch invalide geworden ist.
 
@@ -100,8 +103,9 @@ wenn der Wert des Inputs geändert und dadurch invalide geworden ist.
 ```
 <br />Wir haben also den Wert vom Inputfeld "name" mit dem hidden-Wert des nachfolgenden Div gebunden.
 
-<a name="3"/>
-## 3. ngForm und ngSubmit verwenden
+<a name="3"></a>
+## ngForm und ngSubmit verwenden
+
 Mittels **ngForm** können wir das gesamte Formular mit allen Inputfeldern und dessen Werte (auch dessen Validität) in einer Variablen speichern.
 <br />Diese können wir zum einen dafür verwenden einen Submit erst zuzulassen, wenn alle Werte valide sind
 <br />und zum anderen können wir die Variable mit sgSubmit an eine eigene Funktion weiterzugeben,
@@ -139,8 +143,8 @@ onSubmit(myForm: NgForm) {
 }
 ```
 
-<a name="4"/>
-## 4. Eigene Validierer (Validators) schreiben können
+<a name="4"></a>
+## Eigene Validierer (Validators) schreiben können
 
 ### Was ist ein Validator?
 

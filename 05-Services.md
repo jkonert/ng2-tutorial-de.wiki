@@ -17,8 +17,8 @@
 - lernen wie asynchrone Services umgesetzt werden können
 
 # Services
-Services sind Klassen, die einen bestimmten Dienst anbieten. Normalerweise besteht dieser Dienst im Liefern und speichern von bestimmten Daten (sogenannten Model-Instanzen). Das simple Grundprinzip ist in der Abbildung dargestellt.
-![Komponenten-Service-Kommunikation](https://raw.githubusercontent.com/wiki/jkonert/ng2-tutorial-de/05services/service-concept.png)
+Services sind Klassen, die einen bestimmten Dienst anbieten. Normalerweise besteht dieser Dienst im Liefern und speichern von bestimmten Daten (sogenannten Model-Instanzen). Das simple Grundprinzip ist in der Abbildung dargestellt.  
+![Komponenten-Service-Kommunikation](https://raw.githubusercontent.com/wiki/jkonert/ng2-tutorial-de/05services/service-concept.png)  
 Über Services können Komponenten leicht miteinander Daten austauschen ohne sich direkt selbst gegenseitig zu kennen. Services werden üblicherweise mehrfach in der Anwendung verwendet. 
 
 In TypeScript schreiben wir uns einen simplen Service, der die Heroe-Daten aus dem fest hinterlegten Array in der Datei ./heroes-mockdata zurückliefert. Jetzt können Komponenten den Service nutzen, statt direkt das Array zu importieren. So kann später ausgetauscht werden, woher die Hero-Daten tatsächlich kommen. Nur der Service muss dazu später angepasst werden. `hero.service.ts`:
@@ -80,20 +80,20 @@ AngularJS 2 besitzt ein eigenes Injector-Modul, d.h. AngularJS erkennt, wenn sie
 ```typescript
 import {HeroService} from './hero.service';
 @Component({
-    selector: 'my-app',
-    styleUrls: ['app/app.component.css'],
-    templateUrl: 'app/app.component.html',
-    providers: [HeroService]})
+    selector: 'my-app',
+    styleUrls: ['app/app.component.css'],
+    templateUrl: 'app/app.component.html',
+    providers: [HeroService]})
 
 export class AppComponent implements OnInit {
-      heroes: Hero [] = null;
-      
+      heroes: Hero [] = null;
+      
        constructor(private heroService: HeroService) {     // (1)
-      …
+      …
        }
-       ngOnInit(): void {                                                   // (2)
-          this.heroes = this.heroService.getHeroes();      
-       }
+       ngOnInit(): void {                                  // (2)
+          this.heroes = this.heroService.getHeroes();      
+       }
 }
 ```
 In **(1)** geben sie nun an, dass ihre AppComponent gerne einen HeroService im Konstruktor hätte. Angular macht das für sie und übergibt die eine Singleton-Instanz des HeroService.
@@ -105,15 +105,15 @@ In **(2)** implementiert die AppComponent nun das LiveCycle Event `OnInit` von A
 Damit AngularJS die passenden Singleton-Instanzen in die Komponenten (constructor()) injezieren kann, muss AngularJS wissen, wo diese Instanzen der Services herkommen. Dazu können sie sogenannte `Providers`angeben, also Factories oder einfach KlassenNamen, die dann die Instanz(en) der Services liefern. Das ist sehr einfach. Damit es für unsere `app.component.ts` funktioniert, wird dies beispielsweise in der `app.module.ts` angegeben:
 ```typescript
 @NgModule({
-  imports: [ BrowserModule, FormsModule ],
-  declarations: [
-    AppComponent,
-    HeroDetailComponent,
-    …
-  ],
-  providers: [HeroService],              // (1)
-  bootstrap: [ AppComponent ]
-})
+  imports: [ BrowserModule, FormsModule ],
+  declarations: [
+    AppComponent,
+    HeroDetailComponent,
+    …
+  ],
+  providers: [HeroService],              // (1)
+  bootstrap: [ AppComponent ]
+})
 export class AppModule { }
 ```
 Das Attribut `providers:` an Stelle **(1)** zeigt, wie ein Array von solchen Providern angegeben werden kann. Der AngularJS INjektor sucht ausgehend von der Nutzung einer DI solange die Baumhierarchie der Komponenten und Module nach oben ab, bis ein Provider gefunden wurde. Dieser wird genutzt. Unsere `hero.component.ts` möchte im constructor() eine HeroService Instanz haben, diese wird in der übergeordneten `app.module.ts` entsprechend gefunden.
@@ -121,12 +121,12 @@ Das Attribut `providers:` an Stelle **(1)** zeigt, wie ein Array von solchen Pro
 Sollen Sie einmal nicht wünschen, dass alle Komponenten-Instanzen die gleiche eine Singleton Instanz Ihres Service erhalten, können Sie denProvider entsprechend auf tieferer Ebene angeben. Wollten wir beispielsweise, dass jede Instanz von `app.component.ts` eine eigene HeroService Instanz bekommt, ließe sich das wie folgt in der `app.component.ts`als provider angeben:
 ```typescript
 @Component({
-    selector: 'my-app',
-    …
-    providers: [HeroService]
-})
+    selector: 'my-app',
+    …
+    providers: [HeroService]
+})
 export class AppComponent {
-}
+}
 ```
 Jetzt findet der Injektor von AngularJS den passenden Provider bereits direkt in der app.component.ts angegeben und nutzt diesen jeweils für app.component.ts Instanzen . Alle Child-Komponenten von app.component.ts bekommen weiterhin die gleiche Service-Instanz wie ihr Parent.
 > Dieses Konzept wird relevant, wenn Sie einen eigenen Undo/Redo-Service beispielsweise für Komponenten möchten, die mehrfach in Ihrem DOM vorkommen. Das nutzen wir jetzt gleich die Editierung einzelner Einträge in der HeroList
@@ -134,8 +134,8 @@ Jetzt findet der Injektor von AngularJS den passenden Provider bereits direkt in
 ### Beispiel: Provider auf Komponenten-Ebene
 ![Hero Editor in der Liste](https://raw.githubusercontent.com/wiki/jkonert/ng2-tutorial-de/05services/hero-editor.png)
 
-Um einen Hero in der Liste direkt editierbar zu machen, erstellen wir eine `hero.card.component.ts` die bei einem Klick auf `edit` den Namen als Eingabefeld anzeigt (das ist dann die `hero.editor.component.ts`. Da dies in der Liste mehrfach parallel auftreten kann, haben wir also viele Instanzen der `hero.editor.component.ts`. 
-![Schematischer Aufbau der Komponenten als Baum](https://raw.githubusercontent.com/wiki/jkonert/ng2-tutorial-de/05services/component-tree.png)
+Um einen Hero in der Liste direkt editierbar zu machen, erstellen wir eine `hero.card.component.ts` die bei einem Klick auf `edit` den Namen als Eingabefeld anzeigt (das ist dann die `hero.editor.component.ts`. Da dies in der Liste mehrfach parallel auftreten kann, haben wir also viele Instanzen der `hero.editor.component.ts`.  
+![Schematischer Aufbau der Komponenten als Baum](https://raw.githubusercontent.com/wiki/jkonert/ng2-tutorial-de/05services/component-tree.png)  
 Jede `HeroEditorComponent` soll ihren eigenen `restore.service.ts` erhalten, um erst nach eine Klick auf `save` die Änderungen in die Hero Instanz zu speichern. Dazu muss der `RestoreService` auf Ebene der `HeroEditor`-Komponente angegeben werden, damit jede ihre eigene Instanz erhält.  
 (Code-Listing der einzelnen Dateien finden Sie im Repository mit Tag 05_Services)  
 
@@ -188,10 +188,10 @@ export class HeroService {
    return Promise.resolve(HEROES);
   }
   getHeroes(): Promise<Hero[]> {
-    return new Promise<Hero[]>(resolve =>
-        setTimeout(resolve, 2000)) // delay 2 Sekunden
-        .then(() => { return this.getHeroes(); });
-  }
+    return new Promise<Hero[]>(resolve =>
+        setTimeout(resolve, 2000)) // delay 2 Sekunden
+        .then(() => { return this.getHeroes(); });
+  }
 }
 ```
 > Später im Tutorial werden wir die Hero-Daten tatsächlich über HTTP laden. Dann wird der asynchronen Aufruf mit Promises absolut notwendig (siehe [6 HTTP](./06-HTTP))

@@ -23,8 +23,8 @@ export class AppComponent {
    }
 }
 ```
-![component](/uploads/8354194238dea4f6e333ab46a9bfa464/component.png)
-![Komponenten in HTML Inspektoransicht](https://raw.githubusercontent.com/wiki/jkonert/ng2-tutorial-de/03strukturdirektiven/component.png)
+
+![Komponente_Inspektoransicht](https://raw.githubusercontent.com/wiki/jkonert/ng2-tutorial-de/03strukturdirektiven/component.png)
 --------------------------
 
 
